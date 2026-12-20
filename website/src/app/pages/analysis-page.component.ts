@@ -45,17 +45,17 @@ interface MonthBar {
 }
 
 @Component({
-  selector: 'mizani-analysis-page',
+  selector: 'budget-analysis-page',
   standalone: true,
   imports: [RouterLink, SiteFooterComponent, SiteHeaderComponent, LocalAiNoteComponent],
   template: `
-    <mizani-site-header />
+    <budget-site-header />
     <main id="main-content" tabindex="-1" class="analysis-page page-width">
       <section class="analysis-intro" aria-labelledby="analysis-title">
         <div>
-          <p class="overline"><span class="overline-rule" aria-hidden="true"></span> Mizani CSV analysis</p>
+          <p class="overline"><span class="overline-rule" aria-hidden="true"></span> Budget CSV analysis</p>
           <h1 id="analysis-title">Report workspace</h1>
-          <p class="analysis-lede">Review cash flow, spending categories and changes over time using a transaction export from Mizani.</p>
+          <p class="analysis-lede">Review cash flow, spending categories and changes over time using a transaction export from Budget.</p>
         </div>
         <aside class="local-seal" aria-label="Report privacy">
           <strong>Processed in this tab</strong>
@@ -66,7 +66,7 @@ interface MonthBar {
       <section class="import-panel" aria-labelledby="import-heading">
         <div class="panel-heading">
           <h2 id="import-heading" tabindex="-1">Open a transaction CSV</h2>
-          <p>In Mizani’s export settings, choose <strong>Download transactions (CSV)</strong>. The file is readable and unencrypted. Use a device you trust.</p>
+          <p>In Budget’s export settings, choose <strong>Download transactions (CSV)</strong>. The file is readable and unencrypted. Use a device you trust.</p>
         </div>
         <div class="acknowledgements">
           <div class="check-row"><input id="terms-acknowledged" type="checkbox" [checked]="termsAccepted()" (change)="onAcknowledgement('terms', $event)"><label for="terms-acknowledged">I have read and agree to the Website Terms.</label><a routerLink="/terms" target="_blank" rel="noopener" aria-label="Read the Website Terms in a new tab">Read terms</a></div>
@@ -84,7 +84,7 @@ interface MonthBar {
             <button class="button button-outline" type="button" [disabled]="loading() || transferBusy()" (click)="openDemo()">Try sample report</button>
           }
         </div>
-        <p id="file-limits" class="file-limits">Transaction CSV only, up to 10 MB and 50,000 rows. Use the Android app to open a Mizani backup.</p>
+        <p id="file-limits" class="file-limits">Transaction CSV only, up to 10 MB and 50,000 rows. Use the Android app to open a Budget backup.</p>
 
         @if (errorMessage()) {
           <p id="import-error" class="import-error" role="alert">{{ errorMessage() }}</p>
@@ -96,14 +96,14 @@ interface MonthBar {
 
       <section class="import-panel transfer-panel" aria-labelledby="transfer-heading">
         <div class="panel-heading">
-          <h2 id="transfer-heading">Connect the Mizani app with a QR code</h2>
-          <p>Start here, then scan the one-time code with Mizani on your Android phone. Your phone PIN is required before the app sends anything.</p>
+          <h2 id="transfer-heading">Connect the Budget app with a QR code</h2>
+          <p>Start here, then scan the one-time code with Budget on your Android phone. Your phone PIN is required before the app sends anything.</p>
         </div>
         <div class="transfer-disclosure">
           <strong>What the transfer includes</strong>
           <p>Dates, transaction types, amounts, currencies, fees and category names. It leaves out wallet names, payees, notes, income sources, transaction IDs, provider references, schedules, investments and backups.</p>
           <p>The phone encrypts the CSV for this browser. The relay temporarily holds ciphertext that it cannot decrypt for up to ten minutes. This tab decrypts and validates the CSV in memory; a successful transfer replaces the report currently open in this tab. No AI provider receives it.</p>
-          <p>Only scan a code displayed on the official Mizani website that you opened yourself. Do not scan a code sent by someone else. Keep the code private: someone who sees it can interrupt this temporary transfer but cannot decrypt its data.</p>
+          <p>Only scan a code displayed on the official Budget website that you opened yourself. Do not scan a code sent by someone else. Keep the code private: someone who sees it can interrupt this temporary transfer but cannot decrypt its data.</p>
         </div>
         <label class="check-row transfer-consent" for="transfer-acknowledged">
           <input id="transfer-acknowledged" type="checkbox" [checked]="transferAcknowledged()" (change)="onTransferAcknowledgement($event)">
@@ -111,7 +111,7 @@ interface MonthBar {
         </label>
         <div class="file-actions">
           <button class="button button-dark" type="button" [disabled]="!canStartTransfer()" (click)="startSecureTransfer()">
-            {{ transferBusy() ? 'Waiting for Mizani app…' : 'Create one-time QR code' }}
+            {{ transferBusy() ? 'Waiting for Budget app…' : 'Create one-time QR code' }}
           </button>
           @if (transferQrData()) {
             <button class="button button-outline" type="button" (click)="cancelSecureTransfer()">Cancel transfer</button>
@@ -119,8 +119,8 @@ interface MonthBar {
         </div>
         @if (transferQrData(); as qr) {
           <figure class="transfer-qr">
-            <img [src]="qr" width="320" height="320" alt="One-time Mizani transfer code. Scan it only in the Mizani Android app after opening this official website yourself.">
-            <figcaption>Open Settings → Data export &amp; backup in Mizani and choose the secure website transfer. Keep this page open until it finishes.</figcaption>
+            <img [src]="qr" width="320" height="320" alt="One-time Budget transfer code. Scan it only in the Budget Android app after opening this official website yourself.">
+            <figcaption>Open Settings → Data export &amp; backup in Budget and choose the secure website transfer. Keep this page open until it finishes.</figcaption>
           </figure>
         }
         @if (transferStatus()) { <p class="import-status" role="status" aria-live="polite">{{ transferStatus() }}</p> }
@@ -147,7 +147,7 @@ interface MonthBar {
             </ul>
           }
           @if (report.rows.length === 0) {
-            <p class="empty-report">No rows passed validation. Check the reason counts and export your CSV again from Mizani.</p>
+            <p class="empty-report">No rows passed validation. Check the reason counts and export your CSV again from Budget.</p>
             <button class="button button-outline empty-report" type="button" (click)="clearReport()">Clear report</button>
           }
         </section>
@@ -263,12 +263,12 @@ interface MonthBar {
               <p class="assistant-footnote">Typed questions stay in this tab.</p>
             </section>
           </div>
-          <mizani-local-ai-note [summary]="totals" />
+          <budget-local-ai-note [summary]="totals" />
           <p class="report-disclaimer">The report is for record-keeping. Check the figures against your own records before making decisions.</p>
         </section>
       }
     </main>
-    <mizani-site-footer />
+    <budget-site-footer />
   `,
 })
 export class AnalysisPageComponent implements OnDestroy {
@@ -367,7 +367,7 @@ export class AnalysisPageComponent implements OnDestroy {
         throw new Error('The secure transfer service returned an invalid session.');
       }
       const payload = parseTransferQr(JSON.stringify({
-        type: 'mizani-transfer',
+        type: 'budget-transfer',
         v: 1,
         origin: TRANSFER_ORIGIN,
         id: created['id'],
@@ -381,13 +381,13 @@ export class AnalysisPageComponent implements OnDestroy {
         width: 320,
         color: { dark: '#102A32', light: '#FFFFFF' },
       }));
-      this.transferStatus.set('Waiting for the Mizani app to scan this code. It expires in ten minutes.');
+      this.transferStatus.set('Waiting for the Budget app to scan this code. It expires in ten minutes.');
 
       const received = await this.receiveTransfer(this.activeTransfer, controller.signal);
       try {
         this.transferStatus.set('Checking the transaction file in this tab…');
         const csvText = new TextDecoder('utf-8', { fatal: true }).decode(received);
-        const file = new File([csvText], 'mizani-transfer.csv', { type: 'text/csv' });
+        const file = new File([csvText], 'budget-transfer.csv', { type: 'text/csv' });
         const loaded = await this.loadFile(file, 'transfer', true, controller.signal);
         if (!loaded) {
           if (!controller.signal.aborted) throw new Error('The transferred file did not pass full validation. Start a new transfer and try again.');
@@ -454,7 +454,7 @@ export class AnalysisPageComponent implements OnDestroy {
           encryptedChunks,
         );
       }
-      if (status.totalBytes !== null) this.transferStatus.set('Mizani is sending encrypted transaction data…');
+      if (status.totalBytes !== null) this.transferStatus.set('Budget is sending encrypted transaction data…');
       await new Promise<void>((resolve) => window.setTimeout(resolve, 1_000));
     }
     throw new Error('This QR session expired before the transfer finished. Start a new one.');
@@ -676,7 +676,7 @@ export class AnalysisPageComponent implements OnDestroy {
     const url = URL.createObjectURL(reportFile);
     const link = document.createElement('a');
     link.href = url;
-    link.download = this.source() === 'demo' ? 'mizani-sample-report.txt' : 'mizani-local-report.txt';
+    link.download = this.source() === 'demo' ? 'budget-sample-report.txt' : 'budget-local-report.txt';
     link.rel = 'noopener';
     document.body.appendChild(link);
     link.click();

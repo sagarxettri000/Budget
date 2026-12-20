@@ -12,3 +12,14 @@ by Section 4(d) of the Apache License, Version 2.0.
 This license and notice do not relicense third-party components or artwork, nor
 grant rights to the Mizani name, logo, or other trademarks. See
 docs/THIRD_PARTY_NOTICES.md and docs/ASSET_CREDITS.md for separate terms.
+
+---
+
+Budget modification notice
+
+Budget is a modified fork of Mizani, based on the original project at
+https://github.com/NyotaFoundry/Mizani.
+Modifications for Budget are Copyright 2026 Budget contributors and are
+provided under the Apache License, Version 2.0.
+Budget project: https://github.com/sagarxettri000/Budget
+The Mizani name, logo, and brand artwork are not used as Budget branding.

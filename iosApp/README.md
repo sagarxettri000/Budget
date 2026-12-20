@@ -1,7 +1,7 @@
 # iOS client foundation
 
-`Mizani.xcodeproj` is a native SwiftUI client that consumes the `MizaniShared` Kotlin/Native
-framework from `:shared` and the local `MizaniCore` Swift package. Shared money values, finance
+`Budget.xcodeproj` is a native SwiftUI client that consumes the `BudgetShared` Kotlin/Native
+framework from `:shared` and the local `BudgetCore` Swift package. Shared money values, finance
 enums, transaction validation, wallet balance rules, income-source kinds, and the stable built-in
 category catalog come from KMP. The iOS client creates a UGX workspace and wallets, supports
 categorized expense and income entry, income-source management and links, atomic wallet transfers,
@@ -35,20 +35,20 @@ bundled JBR. If automatic discovery does not find it, set `JAVA_HOME` or `ANDROI
 From the repository root:
 
 ```sh
-xcodebuild -project iosApp/Mizani.xcodeproj -scheme Mizani \
+xcodebuild -project iosApp/Budget.xcodeproj -scheme Budget \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
 The Xcode build phase calls `scripts/ios/build-shared-framework.sh`, which resolves a local JDK and
-invokes the Gradle wrapper through `/bin/sh`. Alternatively, open `Mizani.xcodeproj`, select the
-**Mizani** scheme and an installed simulator, then build and run. The command above compiles the app
+invokes the Gradle wrapper through `/bin/sh`. Alternatively, open `Budget.xcodeproj`, select the
+**Budget** scheme and an installed simulator, then build and run. The command above compiles the app
 and shared framework but does not launch the simulator or validate runtime behavior.
 
 The storage and initial repository have package tests. On macOS with Xcode 26.4 and Swift 6 or newer,
 run them with:
 
 ```sh
-swift test --package-path iosApp/MizaniCore
+swift test --package-path iosApp/BudgetCore
 ```
 
 These package tests do not replace simulator and physical-device checks for Keychain accessibility,

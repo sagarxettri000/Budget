@@ -1,4 +1,4 @@
-# Mizani 1.6.0 QA matrix
+# Budget 1.6.0 QA matrix
 
 This is the release acceptance matrix for the investment enhancement and the surrounding existing
 flows. It intentionally separates test design from test evidence. `Automated` means a deterministic

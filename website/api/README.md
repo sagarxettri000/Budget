@@ -13,7 +13,8 @@ environment variables only in environments where relay transfers are intentional
 - `UPSTASH_REDIS_REST_TOKEN`: a write-capable Upstash REST token, stored as a protected Vercel
   secret and never prefixed with `NEXT_PUBLIC_`, `VITE_`, or another client-visible prefix.
 - `TRANSFER_ALLOWED_ORIGINS`: optional comma-separated canonical HTTPS origins for isolated Preview
-  deployments. The production origin `https://mizani-six.vercel.app` is always allowed. Do not add
+  deployments. The production origin placeholder `https://budget.example` is always allowed; replace it
+  with your deployed HTTPS origin before production. Do not add
   wildcard hosts or untrusted preview domains; browser `Origin` checks use this allowlist and never
   infer trust from forwarded host or protocol headers. Android's native HTTPS client omits `Origin`.
 
@@ -23,7 +24,7 @@ limits creation to 10 requests per client per minute and 120 requests globally p
 at most 20 concurrent sessions, and bounds each transfer to 10 MiB, 64 chunks, and 200 KiB of
 plaintext per chunk (plus nonce and authentication tag). Client rate-limit keys contain an
 HMAC-SHA-256 digest of the host-provided client address, never a plain IP address. Redis keys use a
-Mizani-specific prefix. Consume deletes the session and all of its chunks atomically; otherwise
+Budget-specific prefix. Consume deletes the session and all of its chunks atomically; otherwise
 Redis expires the records.
 
 Upstash keeps encrypted bytes for at most ten minutes after session creation. Verify the selected
@@ -55,7 +56,7 @@ All endpoints are restricted to configured HTTPS origins for browser calls, omit
 no-store`, and return generic errors. Native Android requests have no `Origin` header and use the
 same HTTPS site endpoint. The session ID is a bearer capability; protect it in memory and consume
 it immediately after successful local decryption. The v1 protocol uses ephemeral P-256 ECDH,
-HKDF-SHA256 with the decoded transfer ID as salt and `mizani-relay-v1` as info, and AES-256-GCM
+HKDF-SHA256 with the decoded transfer ID as salt and `budget-relay-v1` as info, and AES-256-GCM
 per 200 KiB plaintext chunk. Each encoded chunk is `nonce || ciphertext || tag`; authenticated
 additional data binds the version, transfer ID, expiry, index, count, and total byte length. The
 browser validates every decrypted chunk and the complete CSV before loading a report and consuming

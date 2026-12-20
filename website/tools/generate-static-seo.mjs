@@ -1,26 +1,26 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
-const browserOutput = join(process.cwd(), 'dist', 'mizani-website', 'browser');
+const browserOutput = join(process.cwd(), 'dist', 'budget-website', 'browser');
 const shellPath = join(browserOutput, 'index.html');
 const shell = await readFile(shellPath, 'utf8');
 
 const routes = [
   {
     path: 'analysis',
-    title: 'Private CSV report workspace | Mizani',
-    description: 'Review a Mizani transaction CSV in your browser with local cash-flow summaries, spending breakdowns and data-quality checks.',
+    title: 'Private CSV report workspace | Budget',
+    description: 'Review a Budget transaction CSV in your browser with local cash-flow summaries, spending breakdowns and data-quality checks.',
     robots: 'noindex, nofollow',
   },
   {
     path: 'terms',
-    title: 'Website terms | Mizani',
-    description: 'Read the terms for the Mizani website and its browser-local report workspace.',
+    title: 'Website terms | Budget',
+    description: 'Read the terms for the Budget website and its browser-local report workspace.',
   },
   {
     path: 'privacy',
-    title: 'Website privacy | Mizani',
-    description: 'Learn how the Mizani website and local report workspace handle your information.',
+    title: 'Website privacy | Budget',
+    description: 'Learn how the Budget website and local report workspace handle your information.',
   },
 ];
 

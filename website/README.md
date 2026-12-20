@@ -1,8 +1,12 @@
-# Mizani website
+# Budget website
 
-This folder contains a standalone Angular website for the Mizani Android app, a browser-local
+This folder contains a standalone Angular website for the Budget Android app, a browser-local
 report page, and one Vercel function for the optional encrypted QR transfer. It is not part of the
 Android Gradle build and has no account system or cloud ledger sync.
+
+> **Fork setup:** The relay origin is the placeholder `https://budget.example`. Change it in
+> `src/app/services/transfer-crypto.ts`, `lib/transfer-relay.ts`, the Android transfer client, and
+> tests to your deployed HTTPS origin. Replace the placeholder legal contact before publishing.
 
 ## Requirements
 
@@ -14,11 +18,11 @@ The app uses Angular 22 standalone components, strict TypeScript and Angular's d
 change detection. It does not use a component library, remote fonts, analytics, or third-party
 scripts.
 
-The homepage uses WebP crops of four supplied Android demo screens and two photographer-sourced
-Pexels photos. The hero uses separate portrait and mobile crops, and its image is prioritized for
-the initial render. Optimized files and JPEG fallbacks are in `public/assets/product/`. The
-screenshots contain fictional records. See the [asset credits](../docs/ASSET_CREDITS.md) for
-provenance.
+The homepage uses WebP crops of stylised Budget app mockups generated for this fork and two
+photographer-sourced Pexels photos. The hero uses separate portrait and mobile crops, and its image
+is prioritized for the initial render. Optimized files and JPEG fallbacks are in
+`public/assets/product/`. No upstream Mizani logos or screenshots are used. See the
+[asset credits](../docs/ASSET_CREDITS.md) for provenance.
 
 ## Install and run locally
 
@@ -38,7 +42,7 @@ Angular app shell for those client-side routes.
 npm run build
 ```
 
-The static application is emitted under `dist/mizani-website/browser`. Vercel uses the build,
+The static application is emitted under `dist/budget-website/browser`. Vercel uses the build,
 output directory, SPA rewrite, and response security headers in `vercel.json`. The Content Security
 Policy allows `connect-src 'self'` only for the QR transfer API. Manual file reports, the sample
 report, calculations, and the optional on-device Chrome AI note do not send report data.
@@ -56,7 +60,7 @@ chosen, add matching canonical URLs, `og:url`, and a sitemap before launch.
 
 Import this repository as a Vercel project and set **Root Directory** to `website`. Vercel reads
 `website/vercel.json` from that project root. The file specifies Angular, `npm run build`,
-`dist/mizani-website/browser`, route rewrites for Angular Router, and security response headers.
+`dist/budget-website/browser`, route rewrites for Angular Router, and security response headers.
 `package.json` selects Node 24.x. Leave dependency installation on Vercel's automatic npm detection.
 The optional transfer endpoint requires an isolated Upstash Redis database and server-only
 `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` variables. See [`api/README.md`](api/README.md).
@@ -74,7 +78,7 @@ Before assigning the production domain, deploy a Preview and confirm:
 - Request bodies and authorization headers are not logged; the configured Vercel WAF rate limit is
   active; and provider backup and retention settings have been reviewed.
 - The origin in `src/app/services/transfer-crypto.ts` matches the deployed website host.
-- The Android download link resolves to the intended public or testing listing in the target markets.
+- The Android download link resolves to the intended GitHub Releases page or store listing.
 
 Vercel previews and deployments can be rolled back by promoting a previous successful deployment in
 the Vercel dashboard. No production deployment has been configured or performed from this repository.
@@ -82,12 +86,12 @@ the Vercel dashboard. No production deployment has been configured or performed 
 ## Local report data boundary
 
 The workspace can open a fictional sample report without a user file. To analyze personal records,
-it accepts only the transaction CSV exported from Mizani. It does not accept Excel
+it accepts only the transaction CSV exported from Budget. It does not accept Excel
 workbooks or encrypted backups. The CSV is human-readable and unencrypted. Before selecting one, a
 visitor must acknowledge the Website Terms and Privacy Notice and the unencrypted-file notice.
 
 The selected CSV is decoded and parsed in the current browser tab. The parser enforces a 10 MB file
-limit, a 50,000-row limit, maximum cell lengths, the Mizani header names, valid ISO dates, supported
+limit, a 50,000-row limit, maximum cell lengths, the Budget header names, valid ISO dates, supported
 transaction types, ISO currency codes, and exact decimal precision. Money remains `bigint` minor
 units. Invalid rows are reported by reason, not silently included. Only date, type, amount, currency,
 fee, and category values are retained in the report state; payees, notes, wallet names, provider
@@ -110,7 +114,7 @@ a model download or offer external provider connections, subscription linking, o
 
 ## Optional QR transfer
 
-On HTTPS at the approved Mizani website origin, a user can pair Android with the open report tab
+On HTTPS at the approved Budget website origin, a user can pair Android with the open report tab
 using a one-time QR code. The app confirms the minimized export and encrypts it to the browser's
 ephemeral P-256 public key with HKDF-SHA-256 and AES-256-GCM. The browser keeps the private key in
 tab memory, fetches and authenticates every chunk, and imports only after row validation. The

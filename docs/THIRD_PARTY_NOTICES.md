@@ -6,7 +6,7 @@ the notices for bundled SQLCipher and artwork.
 
 ## SQLCipher Community Edition (Android)
 
-Mizani uses the SQLCipher Community Edition Android package to encrypt its local
+Budget uses the SQLCipher Community Edition Android package to encrypt its local
 database. SQLCipher is Copyright (c) 2008-2026, ZETETIC, LLC. The complete license
 notice is available in the app under **Settings > About & privacy > Third-party notices**
 and in Zetetic's [Community Edition license text](https://www.zetetic.net/sqlcipher/license/SQLCIPHER_COMMUNITY_EDITION_LICENSE.txt).
@@ -43,7 +43,7 @@ Community Edition artifact included in each release.
 
 ## SQLCipher.swift Community Edition (iOS)
 
-`iosApp/MizaniCore` pins the official SQLCipher.swift 4.20.0 Swift package. The package includes
+`iosApp/BudgetCore` pins the official SQLCipher.swift 4.20.0 Swift package. The package includes
 SQLCipher Community Edition for Apple platforms. Its upstream license requires that the following
 notice and disclaimer accompany binary distributions. SQLite source is public domain; see the
 [upstream package license](https://github.com/sqlcipher/SQLCipher.swift/blob/4.20.0/LICENSE.md) for
@@ -113,7 +113,7 @@ Maven dependency metadata at build time. Review that list for each release,
 especially for libraries with missing or incomplete POM license metadata. It does
 not replace the asset notices above.
 
-Mizani uses Google Play Core's App Update library (`com.google.android.play:app-update`)
+Budget uses Google Play Core's App Update library (`com.google.android.play:app-update`)
 for Play-installed in-app updates. The library is distributed under the [Play Core
 Software Development Kit Terms of Service](https://developer.android.com/guide/playcore/license),
 and its generated dependency entry is available from **Settings > About & privacy >

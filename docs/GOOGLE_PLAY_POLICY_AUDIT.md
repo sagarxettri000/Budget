@@ -1,6 +1,9 @@
 # Google Play policy audit
 
-**Audit date:** 7 December 2026
+> **Fork note:** This record was inherited from upstream Mizani. Repeat every relevant check for this fork's own package ID, legal identity, signing key, listings and hosting before release.
+
+
+**Audit date:** 20 December 2026
 **Status:** No-go until the external Play Console and release-owner gates below are completed.
 
 This is an engineering and release-readiness audit, not legal advice or a guarantee of Google Play
@@ -26,11 +29,11 @@ approval. Google Play's current policy pages and the final signed artifact contr
 ## October 29, 2026 policy announcement review
 
 The announcement gives developers at least 30 days from 29 October 2026 to update affected
-apps. The repository and manifest were reviewed against each announced change. Mizani currently
+apps. The repository and manifest were reviewed against each announced change. Budget currently
 does not use the affected restricted permissions or APIs, so no new permission, declaration, or
 runtime flow is required in this source revision.
 
-| Announced area | Mizani impact | Required handling |
+| Announced area | Budget impact | Required handling |
 | --- | --- | --- |
 | Local Network permission | Not declared or used. The optional report transfer uses HTTPS to a website relay, not local-network discovery or LAN transfer. | Do not add the permission as future desktop-sync preparation. Re-audit the transport and complete the Play declaration before introducing local-network functionality. |
 | Manage Contacts permission | Not declared or used. | Keep contact selection out of the product unless a core use case is approved; prefer scoped platform pickers if a future feature needs contact data. |
@@ -50,7 +53,7 @@ truth, and has no account, cloud ledger sync, ads, analytics, contacts, location
 accessibility service, or AppFunctions integration. The optional QR transfer sends a minimized
 export only after PIN and separate user confirmation, encrypted to the paired browser over HTTPS.
 This is a user-initiated data transfer and must be reflected in Play Data Safety and app-access
-review. Runtime legal documents were updated to version 2026-12-07-1. Public policy, Data Safety,
+review. Runtime legal documents were updated to version 2026-12-20-1. Public policy, Data Safety,
 and production-provider configuration still require release-owner verification.
 
 The installed debug artifact reports `targetSdk=37`; this exceeds Google Play's current API 36
@@ -80,9 +83,9 @@ The relay source checks browser `Origin` against a fixed production HTTPS origin
 ## Required owner actions before submission
 
 1. Push the current Privacy Notice to the public repository and verify the exact URL in an
-   incognito browser: `https://github.com/NyotaFoundry/Mizani/blob/main/docs/PRIVACY_NOTICE.md`.
+   incognito browser: `https://github.com/sagarxettri000/Budget/blob/main/docs/PRIVACY_NOTICE.md`.
 2. Complete the Financial features declaration for every track, including testing tracks. Explain
-   that Mizani is an on-device budgeting and manual record-keeping app and does not move money,
+   that Budget is an on-device budgeting and manual record-keeping app and does not move money,
    lend, trade, connect to brokers, or provide financial advice.
 3. Complete Data Safety from the final signed artifact and every included SDK. Reconcile the form
    with the Privacy Notice, including user-initiated QR transfer of minimized financial data,

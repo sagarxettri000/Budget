@@ -8,7 +8,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Mizani is an offline-first budgeting app. Features that need a backend, an account system,
+        Budget is an offline-first budgeting app. Features that need a backend, an account system,
         cloud sync, analytics, or that send financial data off the device are out of scope by design.
         Please describe the user problem before the implementation.
 

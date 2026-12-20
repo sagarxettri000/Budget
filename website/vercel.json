@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "angular",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/mizani-website/browser",
+  "outputDirectory": "dist/budget-website/browser",
   "rewrites": [
     {
       "source": "/analysis",

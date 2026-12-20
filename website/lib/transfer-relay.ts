@@ -5,7 +5,7 @@ const MAX_PLAINTEXT_CHUNK_BYTES = 200 * 1024;
 const MAX_CIPHERTEXT_CHARACTERS = 300 * 1024;
 const MAX_ACTIVE_TRANSFERS = 20;
 const REDIS_TIMEOUT_MS = 5_000;
-const KEY_PREFIX = 'mizani:{transfers}';
+const KEY_PREFIX = 'budget:{transfers}';
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -86,7 +86,7 @@ export function hasSameOrigin(request: ApiRequest): boolean {
 }
 
 function trustedBrowserOrigins(): Set<string> {
-  const origins = new Set(['https://mizani-six.vercel.app']);
+  const origins = new Set(['https://budget.example']);
   for (const entry of process.env.TRANSFER_ALLOWED_ORIGINS?.split(',') ?? []) {
     const value = entry.trim();
     if (!value) continue;

@@ -15,5 +15,5 @@
 2026-10-19,EXPENSE,40000,UGX,0,Utilities`;
 
 export function demoLedgerFile(): File {
-  return new File([demoCsv], 'mizani-sample.csv', { type: 'text/csv' });
+  return new File([demoCsv], 'budget-sample.csv', { type: 'text/csv' });
 }

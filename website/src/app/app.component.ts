@@ -6,7 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 
 @Component({
-  selector: 'mizani-root',
+  selector: 'budget-root',
   standalone: true,
   imports: [RouterOutlet],
   template: '<router-outlet />',
@@ -42,7 +42,7 @@ export class AppComponent {
     this.meta.updateTag({ name: 'twitter:title', content: title });
 
     const pageUrl = new URL(this.router.url.split(/[?#]/, 1)[0], this.document.baseURI);
-    const imageUrl = new URL('/assets/mizani-social-preview.jpg', this.document.baseURI);
+    const imageUrl = new URL('/assets/budget-social-preview.jpg', this.document.baseURI);
     this.meta.updateTag({ property: 'og:url', content: pageUrl.href });
     this.meta.updateTag({ property: 'og:image', content: imageUrl.href });
     this.meta.updateTag({ name: 'twitter:image', content: imageUrl.href });

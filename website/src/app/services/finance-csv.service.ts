@@ -45,28 +45,28 @@ const LEDGER_TYPES = new Set<LedgerType>([
 export class FinanceCsvService {
   async readFile(file: File): Promise<ImportedLedger> {
     if (!file.name.toLocaleLowerCase().endsWith('.csv')) {
-      throw new Error('Choose the transaction CSV exported from Mizani. Excel workbooks and encrypted backups are not supported here.');
+      throw new Error('Choose the transaction CSV exported from Budget. Excel workbooks and encrypted backups are not supported here.');
     }
     if (file.size === 0) {
-      throw new Error('This CSV is empty. Export your transactions again from Mizani and try once more.');
+      throw new Error('This CSV is empty. Export your transactions again from Budget and try once more.');
     }
     if (file.size > MAX_FILE_BYTES) {
-      throw new Error('This CSV is larger than the 10 MB limit. Export a shorter date range from Mizani.');
+      throw new Error('This CSV is larger than the 10 MB limit. Export a shorter date range from Budget.');
     }
 
     let source: string;
     try {
       source = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
     } catch {
-      throw new Error('The CSV is not valid UTF-8 text. Export it again from Mizani and try once more.');
+      throw new Error('The CSV is not valid UTF-8 text. Export it again from Budget and try once more.');
     }
 
     const matrix = parseCsv(source.replace(/^\uFEFF/, ''));
     if (matrix.length < 1 || matrix[0].length === 0) {
-      throw new Error('No CSV header was found. Export the transaction CSV from Mizani.');
+      throw new Error('No CSV header was found. Export the transaction CSV from Budget.');
     }
     if (matrix.length - 1 > MAX_DATA_ROWS) {
-      throw new Error('This CSV has more than 50,000 data rows. Export a shorter date range from Mizani.');
+      throw new Error('This CSV has more than 50,000 data rows. Export a shorter date range from Budget.');
     }
 
     const headers = matrix[0].map((header) => header.trim().toLocaleLowerCase());
@@ -81,7 +81,7 @@ export class FinanceCsvService {
     });
     const missing = REQUIRED_HEADERS.filter((header) => !headerIndexes.has(header));
     if (missing.length > 0) {
-      throw new Error(`This file is missing Mizani CSV columns: ${missing.join(', ')}.`);
+      throw new Error(`This file is missing Budget CSV columns: ${missing.join(', ')}.`);
     }
 
     const indexes = {
@@ -207,7 +207,7 @@ function parseCsv(source: string): string[][] {
     rows.push(row);
     row = [];
     if (rows.length > MAX_DATA_ROWS + 1) {
-      throw new Error('This CSV has more than 50,000 data rows. Export a shorter date range from Mizani.');
+      throw new Error('This CSV has more than 50,000 data rows. Export a shorter date range from Budget.');
     }
   };
   const append = (character: string): void => {
@@ -235,11 +235,11 @@ function parseCsv(source: string): string[][] {
     }
 
     if (closedQuote && character !== ',' && character !== '\r' && character !== '\n') {
-      throw new Error('The CSV has an unexpected character after a quoted value. Export it again from Mizani.');
+      throw new Error('The CSV has an unexpected character after a quoted value. Export it again from Budget.');
     }
     if (character === '"') {
       if (field.length !== 0) {
-        throw new Error('The CSV has a quote inside an unquoted value. Export it again from Mizani.');
+        throw new Error('The CSV has a quote inside an unquoted value. Export it again from Budget.');
       }
       insideQuotes = true;
     } else if (character === ',') {
@@ -255,7 +255,7 @@ function parseCsv(source: string): string[][] {
   }
 
   if (insideQuotes) {
-    throw new Error('The CSV ends inside a quoted value. Export it again from Mizani.');
+    throw new Error('The CSV ends inside a quoted value. Export it again from Budget.');
   }
   if (field.length > 0 || row.length > 0 || closedQuote) {
     pushRow();

@@ -5,7 +5,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.mizani.money.shared"
+        namespace = "com.budget.money.shared"
         compileSdk = 37
         minSdk = 24
         withHostTest {}
@@ -16,7 +16,7 @@ kotlin {
 
     listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach { target ->
         target.binaries.framework {
-            baseName = "MizaniShared"
+            baseName = "BudgetShared"
             isStatic = true
         }
     }

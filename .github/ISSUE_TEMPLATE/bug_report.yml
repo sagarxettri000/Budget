@@ -1,5 +1,5 @@
 name: Bug report
-description: Report something broken in the Mizani Android app or the iOS preview.
+description: Report something broken in the Budget Android app or the iOS preview.
 title: "[Bug]: "
 labels:
   - bug
@@ -15,7 +15,7 @@ body:
         PINs or keystore material.
 
         **Security vulnerabilities do not belong here.** Read the
-        [security policy](https://github.com/NyotaFoundry/Mizani/blob/main/docs/SECURITY.md) and use
+        [security policy](https://github.com/sagarxettri000/Budget/blob/main/docs/SECURITY.md) and use
         a private advisory instead.
 
   - type: checkboxes

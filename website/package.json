@@ -1,9 +1,9 @@
 {
-  "name": "mizani-website",
+  "name": "budget-website",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Mizani promotional website and local CSV report workspace",
+  "description": "Budget promotional website and local CSV report workspace",
   "engines": {
     "node": "24.x"
   },

@@ -161,7 +161,7 @@ export class LocalReportService {
       ? `${summary.firstDate} to ${summary.lastDate}`
       : 'No accepted dates';
     const lines = [
-      sample ? 'Mizani sample report (fictional records)' : 'Mizani local report',
+      sample ? 'Budget sample report (fictional records)' : 'Budget local report',
       `Created in this browser: ${generatedAt.toLocaleString()}`,
       `Date range: ${dateRange}`,
       `Currency: ${summary.currency}`,

@@ -1,14 +1,14 @@
-export const TRANSFER_ORIGIN = 'https://mizani-six.vercel.app';
+export const TRANSFER_ORIGIN = 'https://budget.example';
 export const TRANSFER_TTL_MS = 10 * 60 * 1_000;
 export const TRANSFER_MAX_BYTES = 10 * 1024 * 1024;
 export const TRANSFER_MAX_CHUNKS = 64;
 export const TRANSFER_CHUNK_BYTES = 200 * 1024;
 const AES_GCM_NONCE_BYTES = 12;
 const AES_GCM_TAG_BYTES = 16;
-const HKDF_INFO = new TextEncoder().encode('mizani-relay-v1');
+const HKDF_INFO = new TextEncoder().encode('budget-relay-v1');
 
 export interface TransferQrPayload {
-  readonly type: 'mizani-transfer';
+  readonly type: 'budget-transfer';
   readonly v: 1;
   readonly origin: typeof TRANSFER_ORIGIN;
   readonly id: string;
@@ -40,20 +40,20 @@ export async function exportRawPublicKey(publicKey: CryptoKey): Promise<string> 
 }
 
 export function parseTransferQr(raw: string, nowMs = Date.now()): TransferQrPayload {
-  if (raw.length < 1 || raw.length > 512) throw new Error('This is not a valid Mizani transfer QR code.');
+  if (raw.length < 1 || raw.length > 512) throw new Error('This is not a valid Budget transfer QR code.');
   let value: unknown;
   try {
     value = JSON.parse(raw) as unknown;
   } catch {
-    throw new Error('This is not a valid Mizani transfer QR code.');
+    throw new Error('This is not a valid Budget transfer QR code.');
   }
   if (!isRecord(value) || Object.keys(value).sort().join(',') !== 'expiresAt,id,origin,type,v,webPublicKey' ||
-      value['type'] !== 'mizani-transfer' || value['v'] !== 1 || value['origin'] !== TRANSFER_ORIGIN ||
+      value['type'] !== 'budget-transfer' || value['v'] !== 1 || value['origin'] !== TRANSFER_ORIGIN ||
       typeof value['id'] !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(value['id']) ||
       typeof value['webPublicKey'] !== 'string' || !/^[A-Za-z0-9_-]{87}$/.test(value['webPublicKey']) ||
       !Number.isSafeInteger(value['expiresAt']) || (value['expiresAt'] as number) <= nowMs ||
       (value['expiresAt'] as number) > nowMs + TRANSFER_TTL_MS + 60_000) {
-    throw new Error('This QR code is invalid, expired, or not from the Mizani website.');
+    throw new Error('This QR code is invalid, expired, or not from the Budget website.');
   }
   const idBytes = decodeBase64Url(value['id'] as string);
   const publicKeyBytes = decodeBase64Url(value['webPublicKey'] as string);
@@ -113,7 +113,7 @@ export function transferChunkAad(
     throw new Error('Invalid transfer chunk metadata.');
   }
   return new TextEncoder().encode(
-    `mizani-transfer-v1\n${transferId}\n${expiresAt}\n${index}\n${chunkCount}\n${totalBytes}`,
+    `budget-transfer-v1\n${transferId}\n${expiresAt}\n${index}\n${chunkCount}\n${totalBytes}`,
   );
 }
 

@@ -17,7 +17,7 @@ secret may cross into common code.
 
 Use native SQLCipher SQLite behind an actor-based iOS repository. The security review rejected
 whole-file encrypted snapshots because of write amplification, crash recovery, query, and large-ledger
-risks. The local `MizaniCore` Swift package pins the official SQLCipher.swift 4.20.0 community
+risks. The local `BudgetCore` Swift package pins the official SQLCipher.swift 4.20.0 community
 release and records its BSD-style attribution in third-party notices. Debug/Release builds and device
 behavior remain unverified until macOS/Xcode testing is available.
 
@@ -54,7 +54,7 @@ barrier and is not the database key.
 
 ## iOS storage threat model
 
-The authorized user writes records from SwiftUI through `IOSFinanceRepository` to the `MizaniCore`
+The authorized user writes records from SwiftUI through `IOSFinanceRepository` to the `BudgetCore`
 actor, which is the only owner of the SQLCipher connection. The database key crosses
 the app/Keychain boundary once per open. The protected assets are the ledger, goals, investment
 snapshots, their WAL/SHM files, and the random database key. No financial values may be logged or
@@ -91,7 +91,7 @@ prove iOS Keychain behavior on hardware, the SwiftUI flows, or the complete reco
    defaults, and curated currency precision are now exposed through KMP to both native clients.
    Gate: Android
    unit/instrumentation tests and common tests pass without Room schema or backup changes.
-2. **iOS security/storage proof (started).** `MizaniCore` now opens SQLCipher, verifies the cipher
+2. **iOS security/storage proof (started).** `BudgetCore` now opens SQLCipher, verifies the cipher
    is active, generates and stores a random database key in Keychain, fails closed when a key is
    missing for existing database files, applies iOS file protection and backup exclusion, and creates
    the initial encrypted schema. The category-table v1-to-v2 migration preserves transaction rows

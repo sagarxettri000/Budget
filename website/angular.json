@@ -3,18 +3,18 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "mizani-website": {
+    "budget-website": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
-      "prefix": "mizani",
+      "prefix": "budget",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
             "index": "src/index.html",
-            "outputPath": "dist/mizani-website",
+            "outputPath": "dist/budget-website",
             "polyfills": [
               "zone.js"
             ],
@@ -67,10 +67,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "mizani-website:build:production"
+              "buildTarget": "budget-website:build:production"
             },
             "development": {
-              "buildTarget": "mizani-website:build:development"
+              "buildTarget": "budget-website:build:development"
             }
           },
           "defaultConfiguration": "development"

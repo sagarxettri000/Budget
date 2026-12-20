@@ -2,11 +2,11 @@
 
 ## Decision
 
-Mizani now supports a manual, offline-first investment snapshot. A user can record an investment
+Budget now supports a manual, offline-first investment snapshot. A user can record an investment
 holding, where it is held, its broad asset category, the amount put in, its latest manually entered
 value, the valuation date, and an optional note.
 
-This is record-keeping only. Mizani does not connect to a broker, place orders, fetch market prices,
+This is record-keeping only. Budget does not connect to a broker, place orders, fetch market prices,
 calculate tax, recommend an allocation, or provide investment advice. A holding is not a ledger
 transaction and never changes a wallet balance. If a user moves money into an investment account,
 they record that movement separately as an existing transfer so the same movement is not counted

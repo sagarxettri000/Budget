@@ -2,7 +2,7 @@
 
 ## Decision
 
-Mizani uses an opt-in, on-device check-in engine rather than a server-side engagement or
+Budget uses an opt-in, on-device check-in engine rather than a server-side engagement or
 profiling service. The encrypted Room snapshot is read by the existing WorkManager reminder
 pipeline; no transaction, balance, investment, debt or habit signal is sent over the network.
 
@@ -15,7 +15,7 @@ single engagement choice into consent for debt, income or investment prompts.
 The engine emits at most one category, and the notification surface intentionally uses the same
 neutral copy for every category:
 
-> Mizani money check-in — Open Mizani for a private money review.
+> Budget money check-in — Open Budget for a private money review.
 
 The category is not included in the title, body, `PendingIntent`, logs or persisted preference
 metadata. After opening the app, the user can review the relevant screen while the normal app lock
@@ -38,7 +38,7 @@ will not post both a habit check-in and a daily check-in in the same run.
 ## Delivery and lifecycle
 
 - WorkManager schedules one unique, wall-clock-aligned one-time check at the existing reminder time.
-  Android may delay it under Doze, battery restrictions or OEM policy; Mizani does not request
+  Android may delay it under Doze, battery restrictions or OEM policy; Budget does not request
   exact-alarm access for this non-critical feature.
 - WorkManager input contains only the schedule generation, local date and reminder minute.
 - The notification channel is user-controlled, uses private lock-screen visibility, and requires
@@ -48,7 +48,7 @@ will not post both a habit check-in and a daily check-in in the same run.
 - The notification uses one stable ID, so repeated worker execution updates one notification
   instead of accumulating a list of financial alerts.
 - Deleting local data or replacing it from a backup cancels scheduled daily, habit and commitment
-  work and clears every Mizani notification before schedules are rebuilt from the current settings
+  work and clears every Budget notification before schedules are rebuilt from the current settings
   and restored ledger.
 - DataStore stores only category choices, the master switch and a generic last-check-in date. It
   does not store which financial category triggered the last notification.
@@ -75,7 +75,7 @@ investments or expected income.
   cadence need to be evaluated rather than assumed: [two-million-person megastudy](https://pmc.ncbi.nlm.nih.gov/articles/PMC12477529/).
 
 These sources support user control, conservative cadence and behavior-aware descriptive prompts;
-they do not establish that any particular Mizani threshold will improve retention or financial
+they do not establish that any particular Budget threshold will improve retention or financial
 outcomes. Those outcomes must be measured only with a future, separately approved privacy design.
 
 ## Verification matrix

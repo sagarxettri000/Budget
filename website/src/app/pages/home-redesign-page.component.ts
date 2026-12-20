@@ -1,48 +1,46 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MIZANI_PLAY_STORE_URL, SiteFooterComponent, SiteHeaderComponent } from '../components/site-shell.component';
+import { BUDGET_RELEASES_URL, SiteFooterComponent, SiteHeaderComponent } from '../components/site-shell.component';
 
 const appViews = [
   {
     name: 'Record',
     title: 'Save it while it’s fresh.',
-    description: 'Log income or spending, move money between wallets, or share a supported mobile-money confirmation into Mizani. You review and edit the suggested entry before saving.',
+    description: 'Log income or spending, move money between wallets, or share a supported mobile-money confirmation into Budget. You review and edit the suggested entry before saving.',
     image: 'record',
-    alt: 'Mizani’s Add expense screen with amount, wallet and category controls.',
+    alt: 'Stylised Budget illustration for recording an expense.',
   },
   {
     name: 'See wallets',
     title: 'See what’s across your wallets.',
     description: 'Keep separate records for cash, mobile money and bank accounts. Check wallet balances after confirming with your app PIN or enabled biometrics.',
     image: 'wallets',
-    alt: 'Mizani’s Wallets screen showing cash, mobile money and savings.',
+    alt: 'Stylised Budget illustration for wallets.',
   },
   {
     name: 'Find patterns',
     title: 'Understand where it went.',
     description: 'Review spending by category and see how cash flow changes. Money Outlook helps you plan around recent spending and commitments you’ve recorded.',
     image: 'insights',
-    alt: 'Mizani’s Insights screen with a spending-by-category chart and cash-flow summary.',
+    alt: 'Stylised Budget illustration for insights.',
   },
 ] as const;
 
 @Component({
-  selector: 'mizani-home-redesign-page',
+  selector: 'budget-home-redesign-page',
   standalone: true,
   imports: [RouterLink, SiteHeaderComponent, SiteFooterComponent],
   template: `
-    <mizani-site-header />
+    <budget-site-header />
     <main id="main-content" tabindex="-1" class="home-page">
       <section class="home-hero" aria-labelledby="hero-title">
         <div class="hero-layout page-width">
           <div class="hero-text">
             <p class="overline"><span class="overline-rule" aria-hidden="true"></span> Offline money tracking for Android</p>
             <h1 id="hero-title">Your money.<br><em>Yours to keep.</em></h1>
-            <p class="hero-description">Track cash, mobile money and bank activity in one private ledger. Mizani works offline and keeps your records on your phone.</p>
+            <p class="hero-description">Track cash, mobile money and bank activity in one private ledger. Budget works offline and keeps your records on your phone.</p>
             <div class="hero-actions">
-              <a class="play-store-badge" [href]="playStoreUrl">
-                <img src="/assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" decoding="async">
-              </a>
+              <a class="button button-dark" [href]="downloadUrl">Get Budget for Android</a>
               <a class="hero-text-link" routerLink="/" fragment="the-app">Explore the app</a>
             </div>
           </div>
@@ -63,7 +61,7 @@ const appViews = [
         <span id="how-it-works" class="section-anchor" aria-hidden="true"></span>
         <header class="split-heading">
           <h2 id="app-title">A place for every<br class="desktop-break"> way you pay.</h2>
-          <p>See what you have across wallets, then find the entries that explain a balance. Mizani keeps transfers, refunds and adjustments with the rest of your activity.</p>
+          <p>See what you have across wallets, then find the entries that explain a balance. Budget keeps transfers, refunds and adjustments with the rest of your activity.</p>
         </header>
 
         <div class="app-explorer">
@@ -98,7 +96,7 @@ const appViews = [
             <h2 id="offline-title">No signal?<br><em>Keep going.</em></h2>
             <p>Record a payment, check your wallets or review spending even when you’re offline. Your ledger lives in an encrypted database on your Android phone. There’s no account to set up or cloud sync to wait for.</p>
             <details class="offline-detail">
-              <summary>When does Mizani need internet?</summary>
+              <summary>When does Budget need internet?</summary>
               <p>Internet is used for optional currency-rate lookups and app update checks. Rate lookups send the two currency codes. The app keeps transaction amounts, names and notes on your device.</p>
             </details>
           </div>
@@ -116,10 +114,10 @@ const appViews = [
         <div class="report-story-copy">
           <p class="overline"><span class="overline-rule" aria-hidden="true"></span> Browser report</p>
           <h2 id="report-story-title">A bigger picture<br>on a bigger screen.</h2>
-          <p>Open a transaction CSV from Mizani to compare spending, check fees and ask questions about your report. The browser calculates the results in this tab after the page loads. Your file stays on your device.</p>
+          <p>Open a transaction CSV from Budget to compare spending, check fees and ask questions about your report. The browser calculates the results in this tab after the page loads. Your file stays on your device.</p>
           <a class="button button-dark" routerLink="/analysis">Open the report workspace</a>
         </div>
-        <figure class="report-specimen" aria-label="Sample Mizani report. Category spending shows food at 360,000 Ugandan shillings, transport at 215,000, and utilities at 150,000.">
+        <figure class="report-specimen" aria-label="Sample Budget report. Category spending shows food at 360,000 Ugandan shillings, transport at 215,000, and utilities at 150,000.">
           <div aria-hidden="true">
             <div class="specimen-header"><span>Spending by category</span><span>UGX</span></div>
             <div class="specimen-row"><span>Food</span><strong>360,000</strong><i style="--value: 100%"></i></div>
@@ -137,50 +135,50 @@ const appViews = [
             <p class="overline"><span class="overline-rule" aria-hidden="true"></span> Questions, answered</p>
             <h2 id="faq-title">Before you<br><em>begin.</em></h2>
             <p>A few useful answers about offline use, privacy and moving your records.</p>
-            <a class="text-link" [href]="playStoreUrl">Find Mizani on Google Play</a>
+            <a class="text-link" [href]="downloadUrl">Get Budget from GitHub</a>
           </div>
           <div class="faq-list">
             <details class="faq-item">
-              <summary>What is Mizani?</summary>
-              <p>Mizani is an Android money tracker for recording cash, mobile money and bank activity in one place. Add entries yourself, organize them by wallet and see a clearer picture of where your money goes.</p>
+              <summary>What is Budget?</summary>
+              <p>Budget is an Android money tracker for recording cash, mobile money and bank activity in one place. Add entries yourself, organize them by wallet and see a clearer picture of where your money goes.</p>
             </details>
             <details class="faq-item">
-              <summary>Can I use Mizani without internet?</summary>
+              <summary>Can I use Budget without internet?</summary>
               <p>Yes. Your everyday records and saved summaries are available offline. Internet is only needed for optional currency-rate lookups and app update checks.</p>
             </details>
             <details class="faq-item">
               <summary>Where are my financial records stored?</summary>
-              <p>Your ledger is encrypted and kept on your phone. Mizani has no account or cloud sync. You stay in control of your records and any backups you choose to make.</p>
+              <p>Your ledger is encrypted and kept on your phone. Budget has no account or cloud sync. You stay in control of your records and any backups you choose to make.</p>
             </details>
             <details class="faq-item">
               <summary>What should I do when I get a new phone?</summary>
-              <p>Before changing phones, create an encrypted backup in Mizani and keep its passphrase safe. Restore it on your new Android phone, then check your records before erasing the old one. Transfer is manual; without the backup and passphrase, Mizani cannot recover lost records.</p>
+              <p>Before changing phones, create an encrypted backup in Budget and keep its passphrase safe. Restore it on your new Android phone, then check your records before erasing the old one. Transfer is manual; without the backup and passphrase, Budget cannot recover lost records.</p>
             </details>
             <details class="faq-item">
-              <summary>Does Mizani connect to banks or read my messages?</summary>
-              <p>No. You choose what to record. You can also share a supported payment confirmation into Mizani, review it and decide whether to save it. The app does not read messages in the background.</p>
+              <summary>Does Budget connect to banks or read my messages?</summary>
+              <p>No. You choose what to record. You can also share a supported payment confirmation into Budget, review it and decide whether to save it. The app does not read messages in the background.</p>
             </details>
             <details class="faq-item">
-              <summary>Can I use Mizani on an iPhone?</summary>
-              <p>Mizani is currently available on Android through Google Play. The iOS version is still an early preview and is not ready for financial use.</p>
+              <summary>Can I use Budget on an iPhone?</summary>
+              <p>Budget source code and releases are available on GitHub. The iOS version is still an early preview and is not ready for financial use.</p>
             </details>
             <details class="faq-item">
               <summary>Can I review my records on a computer?</summary>
-              <p>Yes. Open a Mizani transaction CSV in the website’s report workspace to review summaries in your browser. The file stays in that tab; downloaded CSVs and reports are readable files, so store them carefully.</p>
+              <p>Yes. Open a Budget transaction CSV in the website’s report workspace to review summaries in your browser. The file stays in that tab; downloaded CSVs and reports are readable files, so store them carefully.</p>
             </details>
             <details class="faq-item">
-              <summary>Is Mizani financial advice?</summary>
-              <p>No. Mizani helps you keep track of your own records. Its summaries are for information and are not financial, investment, legal, accounting or tax advice.</p>
+              <summary>Is Budget financial advice?</summary>
+              <p>No. Budget helps you keep track of your own records. Its summaries are for information and are not financial, investment, legal, accounting or tax advice.</p>
             </details>
           </div>
         </div>
       </section>
     </main>
-    <mizani-site-footer />
+    <budget-site-footer />
   `,
 })
 export class HomeRedesignPageComponent {
-  readonly playStoreUrl = MIZANI_PLAY_STORE_URL;
+  readonly downloadUrl = BUDGET_RELEASES_URL;
   readonly appViews = appViews;
   readonly selectedView = signal<(typeof appViews)[number]>(appViews[0]);
 

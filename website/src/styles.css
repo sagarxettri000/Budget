@@ -24,7 +24,7 @@ a { color: inherit; }
 img { display: block; max-width: 100%; height: auto; }
 figure, p, h1, h2, h3 { margin: 0; }
 [hidden] { display: none !important; }
-mizani-root, mizani-site-header, mizani-site-footer, mizani-local-ai-note { display: block; }
+budget-root, budget-site-header, budget-site-footer, budget-local-ai-note { display: block; }
 ::selection { color: var(--deep); background: #c8e9d5; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 main:focus { outline: none; }

@@ -1,5 +1,8 @@
 # Verification and release notes
 
+> **Fork note:** This record was inherited from upstream Mizani. Repeat every relevant check for this fork's own package ID, legal identity, signing key, listings and hosting before release.
+
+
 ## Automated verification
 
 ### Release export crash and QR scanner regression (2026-12-07)
@@ -14,8 +17,8 @@ Verified with:
 
 ```powershell
 .\gradlew.bat --no-daemon --console=plain :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
-.\gradlew.bat --no-daemon --console=plain :app:connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.mizani.money.BackupRestoreTest'
-.\gradlew.bat --no-daemon --console=plain :app:connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.mizani.money.AppearanceAndSecurityEndToEndTest'
+.\gradlew.bat --no-daemon --console=plain :app:connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.budget.money.BackupRestoreTest'
+.\gradlew.bat --no-daemon --console=plain :app:connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.budget.money.AppearanceAndSecurityEndToEndTest'
 ```
 
 The build passed. `BackupRestoreTest` passed both encrypted backup round-trip and legacy backup
@@ -23,7 +26,7 @@ compatibility checks. `AppearanceAndSecurityEndToEndTest` passed all four tests 
 API 36.1 emulator after one initial PIN-setup wait timed out; the isolated case and full class both
 passed on retry. A locally QA-signed optimized release APK opened More → Export or back up data,
 remained running, and opened the Google scanner after the transfer disclosure and PIN confirmation.
-The scanner showed its “Scan code” screen with no Mizani crash. The QA APK used the local debug key,
+The scanner showed its “Scan code” screen with no Budget crash. The QA APK used the local debug key,
 not the Play signing key. No website QR session was paired in this run, and the backup file picker
 write was not completed end to end; backup encryption and restore were covered by the instrumentation
 round-trip test.
@@ -77,7 +80,7 @@ blocked by network permissions. Running the locally cached Gradle distribution o
 before task execution: Gradle could not compile its generated dependency accessors because Windows
 denied access to `gradle-core-api-9.6.0.jar`.
 
-An active Pixel 10 Pro Fold API 37 emulator had Mizani installed, but it was not identified as the
+An active Pixel 10 Pro Fold API 37 emulator had Budget installed, but it was not identified as the
 documented disposable QA profile. No instrumentation, install, or app-data reset was run on it. The
 environment has no Mac, Swift, or Xcode, so the iOS package tests, Kotlin/Native framework build, and
 SwiftUI simulator build remain unverified.
@@ -140,7 +143,7 @@ Xcode in this environment, so the Swift package tests, Kotlin/Native framework b
 and simulator/device behavior remain unverified.
 
 The connected API 37 emulator has Android `1.12.0` (`versionCode` 1012000) installed. A non-destructive
-`adb shell monkey -p com.mizani.money 1` launch left the app process running; this smoke check covers
+`adb shell monkey -p com.budget.money 1` launch left the app process running; this smoke check covers
 the installed APK only, not the latest unbuilt source changes, and did not modify app data.
 
 The current debug build, JVM unit tests, Android test compilation, and isolated guest journey passed
@@ -148,7 +151,7 @@ on 2026-10-26. The guest journey ran on the API 36.1 `Medium_Phone_API_36.1` emu
 first-run onboarding, expense entry, income entry, and ledger balance assertions.
 
 ```powershell
-.\gradlew.bat --% :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin :app:assembleDebug :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mizani.money.GuestJourneyTest --no-daemon
+.\gradlew.bat --% :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin :app:assembleDebug :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.budget.money.GuestJourneyTest --no-daemon
 ```
 
 Results: 93 JVM tests passed; Android test sources compiled; `GuestJourneyTest` passed (1 test);
@@ -183,12 +186,12 @@ does not duplicate a notification, and a commitment reminder posts generic priva
 ## Manual emulator acceptance
 
 On 2026-10-28, the new flows were exercised on a fresh, disposable API 36 x86_64 Google Play AVD
-(`Mizani_QA_API_36_1`) created inside the workspace. Each instrumentation class ran in its own
+(`Budget_QA_API_36_1`) created inside the workspace. Each instrumentation class ran in its own
 Gradle invocation because tests clear their local app state.
 
 ```powershell
-.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mizani.money.GuestJourneyTest --no-daemon
-.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mizani.money.AppearanceAndSecurityEndToEndTest --no-daemon
+.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.budget.money.GuestJourneyTest --no-daemon
+.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.budget.money.AppearanceAndSecurityEndToEndTest --no-daemon
 ```
 
 Results: `GuestJourneyTest` passed (1 test), including type-specific wallet suggestions, the final
@@ -304,7 +307,7 @@ backup, legal, and migration changes:
 .\gradlew.bat :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin --no-daemon
 ```
 
-The checked-in Room schema is `app/schemas/com.mizani.money.data.local.MizaniDatabase/5.json`.
+The checked-in Room schema is `app/schemas/com.budget.money.data.local.BudgetDatabase/5.json`.
 The repository now includes unit coverage for active/archive filtering, zero-value holdings,
 checked aggregate arithmetic, a real encrypted repository investment invariant test, backup summary
 and restore assertions, and a v4→v5 migration test. The migration, repository, investment UI,
@@ -427,7 +430,7 @@ Verified with:
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin --no-daemon
-.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mizani.money.SettingsAndReminderEndToEndTest --no-daemon
+.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.budget.money.SettingsAndReminderEndToEndTest --no-daemon
 ```
 
 Results: 143 JVM tests passed; Android test sources compiled; and all 5 tests in
@@ -448,7 +451,7 @@ Verified with:
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin --no-daemon
-.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mizani.money.FeedbackEndToEndTest --no-daemon
+.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.budget.money.FeedbackEndToEndTest --no-daemon
 .\gradlew.bat :app:assembleDebug :app:lintDebug --no-daemon
 ```
 
@@ -469,8 +472,8 @@ accessible icon-only navigation when labels would wrap, while wider windows use 
 Verified on the disposable API 36.1 `Medium_Phone_API_36.1` emulator with:
 
 ```powershell
-.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mizani.money.GuestJourneyTest --no-daemon -Pkotlin.incremental=false
-.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mizani.money.SettingsAndReminderEndToEndTest --no-daemon -Pkotlin.incremental=false
+.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.budget.money.GuestJourneyTest --no-daemon -Pkotlin.incremental=false
+.\gradlew.bat --% :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.budget.money.SettingsAndReminderEndToEndTest --no-daemon -Pkotlin.incremental=false
 .\gradlew.bat --% :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon -Pkotlin.incremental=false
 ```
 

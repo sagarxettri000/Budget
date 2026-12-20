@@ -1,19 +1,19 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-export const MIZANI_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mizani.money';
+export const BUDGET_RELEASES_URL = 'https://github.com/sagarxettri000/Budget/releases';
 
 @Component({
-  selector: 'mizani-site-header',
+  selector: 'budget-site-header',
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   template: `
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header" (keydown.escape)="onEscape($event, menuButton)">
       <div class="header-inner">
-        <a class="brand-lockup" routerLink="/" (click)="closeMenu()" aria-label="Mizani home">
-          <img src="/assets/mizani-logo.png" alt="" width="36" height="36">
-          <span>Mizani</span>
+        <a class="brand-lockup" routerLink="/" (click)="closeMenu()" aria-label="Budget home">
+          <img src="/assets/budget-logo.png" alt="" width="36" height="36">
+          <span>Budget</span>
         </a>
         <button #menuButton class="menu-toggle" type="button" [attr.aria-expanded]="menuOpen()" aria-controls="main-nav" (click)="toggleMenu()">
           {{ menuOpen() ? 'Close menu' : 'Menu' }}
@@ -47,31 +47,31 @@ export class SiteHeaderComponent {
 }
 
 @Component({
-  selector: 'mizani-site-footer',
+  selector: 'budget-site-footer',
   standalone: true,
   imports: [RouterLink],
   template: `
     <footer class="site-footer">
       <div class="footer-inner">
-        <a class="brand-lockup footer-brand" routerLink="/" aria-label="Mizani home">
-          <img src="/assets/mizani-logo.png" alt="" width="36" height="36">
-          <span>Mizani</span>
+        <a class="brand-lockup footer-brand" routerLink="/" aria-label="Budget home">
+          <img src="/assets/budget-logo.png" alt="" width="36" height="36">
+          <span>Budget</span>
         </a>
         <nav aria-label="Legal and project links">
-          <a [href]="playStoreUrl">Get Mizani on Google Play</a>
+          <a [href]="downloadUrl">Get Budget for Android</a>
           <a routerLink="/" fragment="faq">FAQs</a>
           <a routerLink="/terms">Website terms</a>
           <a routerLink="/privacy">Website privacy</a>
-          <a href="https://github.com/NyotaFoundry/Mizani">Source on GitHub</a>
+          <a href="https://github.com/sagarxettri000/Budget">Source on GitHub</a>
         </nav>
         <div class="footer-note">
-          <span>© 2026 Mizani</span>
-          <span>A product of <a href="https://github.com/NyotaFoundry">Nyota Foundry</a></span>
+          <span>© 2026 Budget contributors</span>
+          <span>Based on <a href="https://github.com/NyotaFoundry/Mizani">Mizani</a> by Nyota Foundry</span>
         </div>
       </div>
     </footer>
   `,
 })
 export class SiteFooterComponent {
-  readonly playStoreUrl = MIZANI_PLAY_STORE_URL;
+  readonly downloadUrl = BUDGET_RELEASES_URL;
 }

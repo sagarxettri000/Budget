@@ -47,7 +47,7 @@ find_java_home() {
 }
 
 if ! find_java_home; then
-  echo "Mizani needs a JDK 17 or newer to start Gradle from Xcode." >&2
+  echo "Budget needs a JDK 17 or newer to start Gradle from Xcode." >&2
   echo "Install Android Studio or a JDK, then set JAVA_HOME or ANDROID_STUDIO_JDK." >&2
   exit 1
 fi

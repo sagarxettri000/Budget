@@ -1,4 +1,4 @@
-# Product architecture contract (Mizani V1)
+# Product architecture contract (Budget V1)
 
 This is an offline-first financial application. Android remains the complete client today; iOS has
 an early native wallet and ledger-entry slice with a basic shared Insights summary, but must not be
@@ -25,8 +25,8 @@ feature flows are implemented and validated.
   consumed by Android persistence and backup code.
 - Android application (`:app`) keeps Jetpack Compose, Material 3, Navigation Compose, Room, SQLCipher,
   DataStore, Android Keystore, AndroidX BiometricPrompt, and manual dependency injection.
-- Native SwiftUI iOS project (`iosApp`) consumes the `MizaniShared` framework and the `MizaniCore`
-  Swift package. `MizaniCore` provides SQLCipher/Keychain storage and a validated repository for the
+- Native SwiftUI iOS project (`iosApp`) consumes the `BudgetShared` framework and the `BudgetCore`
+  Swift package. `BudgetCore` provides SQLCipher/Keychain storage and a validated repository for the
   initial workspace, wallet, category-aware expense and income, atomic transfer, linked refund, and
   signed balance adjustment flows. Category management preserves transaction references, and
   income sources use the forward-migrated encrypted schema and KMP-backed kind catalog.

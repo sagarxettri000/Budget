@@ -1,6 +1,6 @@
 # Financial algorithms specification audit
 
-This audit compares the attached `Mizani_Financial_Algorithms_Spec.md` with the current Android
+This audit compares the attached `Budget_Financial_Algorithms_Spec.md` with the current Android
 implementation. The specification is treated as product requirements, not as evidence that a
 feature already exists.
 

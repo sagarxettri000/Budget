@@ -76,10 +76,10 @@ test('rejects changed authenticated metadata, truncated chunks, and missing chun
   await assert.rejects(decryptTransferChunks(key, transferId, expiresAt, 1, 1, []));
 });
 
-test('accepts only the exact, unexpired Mizani QR schema and origin', async () => {
+test('accepts only the exact, unexpired Budget QR schema and origin', async () => {
   const keyPair = await createBrowserEcdhKeyPair();
   const payload = {
-    type: 'mizani-transfer',
+    type: 'budget-transfer',
     v: 1,
     origin: TRANSFER_ORIGIN,
     id: encodeBase64Url(crypto.getRandomValues(new Uint8Array(32))),

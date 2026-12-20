@@ -1,17 +1,17 @@
-# Mizani design system
+# Budget design system
 
 ## Direction
 
-Mizani is a financial tool, not a game. The interface should feel **calm, precise and trustworthy**:
+Budget is a financial tool, not a game. The interface should feel **calm, precise and trustworthy**:
 restrained colour, generous whitespace, strong typographic hierarchy, medium roundedness and no decorative noise.
 The tagline is **"Your money, in balance."** and it is the test every visual decision must pass.
-The visual language follows the **official Mizani brand kit** (archived in `docs/brand/`): balance as the brand
+The visual language follows the **official Budget brand kit** (archived in `docs/brand/`): balance as the brand
 idea, an M-shaped mark with a warm-gold focal dot, deep teal and emerald for trust, mint for progress,
 warm gold as the single accent, soft-white/ink neutrals, and red strictly for errors. It also adopts
 Material 3 Expressive's emphasis on hierarchy and containment while keeping radii deliberately medium.
 
 References consulted:
-- Official Mizani brand kit v1.0 (`docs/brand/BRAND_GUIDE.md`, `docs/brand/brand-tokens.json`) — canonical
+- Official Budget brand kit v1.0 (`docs/brand/BRAND_GUIDE.md`, `docs/brand/brand-tokens.json`) — canonical
 - Material 3 Expressive guidance on hierarchy, containment and shape (m3.material.io, 2025–2026)
 - Fintech UI/UX guidance on restrained palettes, neutral backgrounds and trust signals (The Skins Factory,
   Eleken, 2026)
@@ -46,7 +46,7 @@ deep teal.
 | Error | `#B3261E` | errors only |
 
 **Dark**
-Mizani Primary `#76D7C2` mint, on-primary `#073E38`, container `#13594F`; secondary `#E8BF6A`,
+Budget Primary `#76D7C2` mint, on-primary `#073E38`, container `#13594F`; secondary `#E8BF6A`,
 on-secondary `#46310B`, container `#61471B`; tertiary `#9CC4C8`; background `#171A1C` and surface
 `#222629` for soft charcoal, or background `#211F1D` and surface `#2A2825` for warm slate;
 on-surface `#F0F3F3`; neutral containers provide visible separation between page, cards and controls;
@@ -69,7 +69,7 @@ appears only for real errors, overspend warnings and destructive actions.
   and a low-opacity tint of the selected accent in dark mode. Surface tones still provide hierarchy;
   form controls keep the stronger outline role for legibility.
 - Accent choices are stored in DataStore and apply to controls and decorative highlights throughout
-  the app. Reset restores the Mizani emerald accent. Financial status and error colors remain
+  the app. Reset restores the Budget emerald accent. Financial status and error colors remain
   semantic and do not change with the accent.
 - Derive light and dark accent tones from the chosen color and select a contrasting foreground for
   controls in both modes.
@@ -165,7 +165,7 @@ System sans with tabular figures enabled for money. No custom font is bundled (o
   Application route changes are immediate so the previous page never shows through during Back or
   CTA navigation; onboarding keeps its local page animation.
 - **Foldable navigation**: in a half-open posture the book sidebar and tabletop dock are
-  navigation-only: a compact Mizani header, the five destinations and one privacy line. They do not
+  navigation-only: a compact Budget header, the five destinations and one privacy line. They do not
   repeat Home's quick actions or the workspace name. Home keeps its "Record activity" card; on
   Activity, Insights and More the global Add FAB remains available and opens the pane-contained
   add chooser. Flat and closed postures keep the existing bottom bar/rail and FAB behavior.

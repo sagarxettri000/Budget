@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Mizani" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/mizani_window_background</item>
+    <style name="Theme.Budget" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/budget_window_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>

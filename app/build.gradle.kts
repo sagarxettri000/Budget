@@ -5,22 +5,22 @@ plugins {
     alias(libs.plugins.oss.licenses)
 }
 
-val mizaniVersionName = providers.gradleProperty("mizaniVersionName").get()
-val mizaniVersionParts = Regex("^(0|[1-9]\\d{0,2})\\.(0|[1-9]\\d{0,2})\\.(0|[1-9]\\d{0,2})$")
-    .matchEntire(mizaniVersionName)
-    ?: throw GradleException("mizaniVersionName must use MAJOR.MINOR.PATCH, with each part from 0 to 999")
-val (mizaniMajor, mizaniMinor, mizaniPatch) = mizaniVersionParts.groupValues.drop(1).map(String::toInt)
-val mizaniVersionCode = mizaniMajor * 1_000_000 + mizaniMinor * 1_000 + mizaniPatch
-if (mizaniVersionCode == 0) {
-    throw GradleException("mizaniVersionName must be greater than 0.0.0")
+val budgetVersionName = providers.gradleProperty("budgetVersionName").get()
+val budgetVersionParts = Regex("^(0|[1-9]\\d{0,2})\\.(0|[1-9]\\d{0,2})\\.(0|[1-9]\\d{0,2})$")
+    .matchEntire(budgetVersionName)
+    ?: throw GradleException("budgetVersionName must use MAJOR.MINOR.PATCH, with each part from 0 to 999")
+val (budgetMajor, budgetMinor, budgetPatch) = budgetVersionParts.groupValues.drop(1).map(String::toInt)
+val budgetVersionCode = budgetMajor * 1_000_000 + budgetMinor * 1_000 + budgetPatch
+if (budgetVersionCode == 0) {
+    throw GradleException("budgetVersionName must be greater than 0.0.0")
 }
 
 // Read release credentials from Gradle user-home properties so secrets stay outside the repository
 // and Gradle's configuration cache stores only the properties file fingerprint.
-val releaseStoreFilePath = providers.gradleProperty("MIZANI_RELEASE_STORE_FILE").orNull
-val releaseStorePassword = providers.gradleProperty("MIZANI_RELEASE_STORE_PASSWORD").orNull
-val releaseKeyAlias = providers.gradleProperty("MIZANI_RELEASE_KEY_ALIAS").orNull
-val releaseKeyPassword = providers.gradleProperty("MIZANI_RELEASE_KEY_PASSWORD").orNull
+val releaseStoreFilePath = providers.gradleProperty("BUDGET_RELEASE_STORE_FILE").orNull
+val releaseStorePassword = providers.gradleProperty("BUDGET_RELEASE_STORE_PASSWORD").orNull
+val releaseKeyAlias = providers.gradleProperty("BUDGET_RELEASE_KEY_ALIAS").orNull
+val releaseKeyPassword = providers.gradleProperty("BUDGET_RELEASE_KEY_PASSWORD").orNull
 val releaseSigningInputs = listOf(
     releaseStoreFilePath,
     releaseStorePassword,
@@ -30,25 +30,25 @@ val releaseSigningInputs = listOf(
 val hasAnyReleaseSigningInput = releaseSigningInputs.any { !it.isNullOrBlank() }
 val hasCompleteReleaseSigningInputs = releaseSigningInputs.all { !it.isNullOrBlank() }
 if (hasAnyReleaseSigningInput && !hasCompleteReleaseSigningInputs) {
-    throw GradleException("Set all four MIZANI_RELEASE_* Gradle properties, or leave all unset")
+    throw GradleException("Set all four BUDGET_RELEASE_* Gradle properties, or leave all unset")
 }
 val releaseStoreFile = releaseStoreFilePath?.let(::file)
 if (hasCompleteReleaseSigningInputs && releaseStoreFile?.isFile != true) {
-    throw GradleException("MIZANI_RELEASE_STORE_FILE must point to an existing keystore file")
+    throw GradleException("BUDGET_RELEASE_STORE_FILE must point to an existing keystore file")
 }
 
 android {
-    namespace = "com.mizani.money"
+    namespace = "com.budget.money"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.mizani.money"
+        applicationId = "com.budget.money"
         minSdk = 24
         targetSdk = 37
-        versionCode = mizaniVersionCode
-        versionName = mizaniVersionName
+        versionCode = budgetVersionCode
+        versionName = budgetVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -77,7 +77,7 @@ android {
             if (hasCompleteReleaseSigningInputs) {
                 signingConfig = signingConfigs.getByName("release")
             } else {
-                logger.warn("Release APK will be unsigned; configure all four MIZANI_RELEASE_* Gradle properties before distribution.")
+                logger.warn("Release APK will be unsigned; configure all four BUDGET_RELEASE_* Gradle properties before distribution.")
             }
             // R8 code shrinking + resource optimization enabled (AGP 9.3+ DSL).
             // App-specific rules for ML Kit's manifest-discovered component registrars live in
@@ -181,8 +181,8 @@ dependencies {
 tasks.register("printReleaseVersion") {
     group = "help"
     description = "Prints the release version identity and Play update constraints."
-    val versionName = mizaniVersionName
-    val versionCode = mizaniVersionCode
+    val versionName = budgetVersionName
+    val versionCode = budgetVersionCode
     val releaseAabPath = layout.buildDirectory.file("outputs/bundle/release/app-release.aab").get().asFile.path
     val warning = "WARNING: versionCode must be strictly greater than every artifact already on any Play track. " +
         "Sideloaded APKs cannot receive Play updates."

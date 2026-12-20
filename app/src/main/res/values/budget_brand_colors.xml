@@ -1,0 +1,8 @@
+<resources>
+    <color name="budget_icon_background">#102A32</color>
+    <color name="budget_primary">#087F72</color>
+    <color name="budget_ink">#102A32</color>
+    <color name="budget_mint">#76D7C2</color>
+    <color name="budget_gold">#E8BF6A</color>
+    <color name="budget_background">#F7FAF8</color>
+</resources>

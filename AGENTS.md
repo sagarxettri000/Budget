@@ -1,4 +1,4 @@
-# Mizani agent instructions
+# Budget agent instructions
 
 These instructions apply to the whole repository. Follow them alongside the user's request and any more specific instructions in a subdirectory.
 
@@ -31,7 +31,7 @@ These instructions apply to the whole repository. Follow them alongside the user
 
 ## Licensing, assets, and legal documents
 
-- Mizani-authored source and executable forms are under Apache-2.0. Preserve the root `LICENSE` and `NOTICE`; retain the original developer and project attribution when distributing derivatives.
+- Budget-authored source and executable forms are under Apache-2.0. Preserve the root `LICENSE` and `NOTICE`; retain the original developer and project attribution when distributing derivatives.
 - Do not assume the project license covers third-party libraries, illustrations, fonts, or branding. Update `docs/THIRD_PARTY_NOTICES.md` or `docs/ASSET_CREDITS.md` when dependencies or assets change, and review the generated dependency-license screen for release builds.
 - Storyset artwork has separate terms and requires user-accessible attribution while those assets remain in the app. Keep it in the dedicated Third-party notices screen rather than adding it to unrelated app content.
 - Keep the runtime documents in `LegalDocuments.kt` aligned with `docs/TERMS_OF_SERVICE.md` and `docs/PRIVACY_NOTICE.md`. Increment the corresponding runtime document version whenever its user-facing meaning changes, and check `docs/LEGAL_RELEASE_CHECKLIST.md` before release. Do not present a provisional provider address as final.
@@ -41,9 +41,9 @@ These instructions apply to the whole repository. Follow them alongside the user
 - For every issue or pull request, assess whether it changes user-visible behavior, security/privacy, data compatibility, supported dependencies/platforms, legal notices, or the build/release process. Record each meaningful release change in `CHANGELOG.md` in the same change. If no entry is warranted, say why in the completion summary; do not add noise for formatting-only edits, test-only changes, or internal refactors with no user or release impact.
 - Put pending work under `## [Unreleased]` using the most relevant Keep a Changelog heading: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, or `Security`. Write concise, impact-focused entries for people; include an issue/PR reference when one exists. Do not create extra categories or include confidential vulnerability details before coordinated disclosure.
 - If an issue names a target release, keep its entry under `Unreleased` until that release is actually being cut; include the target or issue reference where useful. Do not invent a future version heading, release date, or changelog entry from an assumption.
-- `mizaniVersionName` in root `gradle.properties` is the version source of truth. Use `MAJOR.MINOR.PATCH`; `app/build.gradle.kts` derives Android `versionCode`, so do not set `versionCode` independently. Keep the derived code monotonic and within Android's supported range.
+- `budgetVersionName` in root `gradle.properties` is the version source of truth. Use `MAJOR.MINOR.PATCH`; `app/build.gradle.kts` derives Android `versionCode`, so do not set `versionCode` independently. Keep the derived code monotonic and within Android's supported range.
 - Follow SemVer intent when preparing a release: PATCH for compatible fixes, MINOR for backward-compatible features, and MAJOR for breaking changes, especially changes to ledger/backup compatibility or established user workflows. Do not bump the app version for every issue.
-- Only when a release is explicitly requested/approved: choose the version, update `mizaniVersionName`, move the corresponding entries from `Unreleased` into `## [x.y.z] - YYYY-MM-DD`, leave a fresh `Unreleased` heading, and verify the release notes and derived version code agree. Do not publish, sign, tag, or upload a release unless explicitly authorized.
+- Only when a release is explicitly requested/approved: choose the version, update `budgetVersionName`, move the corresponding entries from `Unreleased` into `## [x.y.z] - YYYY-MM-DD`, leave a fresh `Unreleased` heading, and verify the release notes and derived version code agree. Do not publish, sign, tag, or upload a release unless explicitly authorized.
 - Do not reconstruct missing historical notes or rewrite a released changelog section except to correct a documented error.
 
 ## Verification and handoff

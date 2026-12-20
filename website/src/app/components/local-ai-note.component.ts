@@ -35,7 +35,7 @@ interface UserAgentData {
 }
 
 @Component({
-  selector: 'mizani-local-ai-note',
+  selector: 'budget-local-ai-note',
   standalone: true,
   template: `
     <section class="ai-panel" aria-labelledby="local-ai-heading">
@@ -230,7 +230,7 @@ function buildPrompt(summary: LocalSummary): string {
   );
 
   return [
-    'Write one brief, neutral observation of the provided Mizani summary.',
+    'Write one brief, neutral observation of the provided Budget summary.',
     'Use only the supplied figures. Never give advice, invent causes, make predictions, or imply this is complete financial history.',
     'Month values represent recorded expenses less recorded refunds. Fees, transfer amounts, balance adjustments, category names and payee details are not included in the monthly values.',
     'State that the description covers accepted rows only. Use plain language and no more than two sentences.',

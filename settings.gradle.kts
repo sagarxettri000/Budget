@@ -30,6 +30,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Mizani"
+rootProject.name = "Budget"
 include(":app")
 include(":shared")

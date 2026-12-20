@@ -16,7 +16,7 @@ import {
 test('pairs a browser and phone through the API, decrypts the CSV, then consumes the relay session', async () => {
   process.env.UPSTASH_REDIS_REST_URL = 'https://redis.e2e.invalid';
   process.env.UPSTASH_REDIS_REST_TOKEN = 'e2e-only-token';
-  process.env.TRANSFER_ALLOWED_ORIGINS = 'https://mizani.test';
+  process.env.TRANSFER_ALLOWED_ORIGINS = 'https://budget.test';
   const redis = new Map();
   const active = new Map();
   const rateLimits = new Map();
@@ -32,7 +32,7 @@ test('pairs a browser and phone through the API, decrypts the CSV, then consumes
   assert.equal(create.response.statusCode, 201);
 
   const payload = parseTransferQr(JSON.stringify({
-    type: 'mizani-transfer',
+    type: 'budget-transfer',
     v: 1,
     origin: TRANSFER_ORIGIN,
     id: create.body.id,
@@ -107,10 +107,10 @@ async function call({ method, body, authorization, query = {} }) {
     end(value = '') { this.body = value; },
   };
   const headers = {
-    host: 'mizani.test',
+    host: 'budget.test',
     'x-forwarded-proto': 'https',
     'x-forwarded-for': '192.0.2.7',
-    origin: 'https://mizani.test',
+    origin: 'https://budget.test',
     'content-type': 'application/json',
   };
   if (authorization) headers.authorization = authorization;

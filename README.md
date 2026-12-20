@@ -1,7 +1,7 @@
-# Mizani
+# Budget
 
 <p align="center">
-  <img src="docs/brand/Mizani%20Finance_%20Take%20Control%20Today.png" alt="Mizani banner: take control of your money." width="100%">
+  <img src="docs/brand/budget-banner.png" alt="Budget: clear money tracking for everyday life." width="100%">
 </p>
 
 <p align="center">
@@ -10,15 +10,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NyotaFoundry/Mizani/actions/workflows/android-ci.yml"><img src="https://github.com/NyotaFoundry/Mizani/actions/workflows/android-ci.yml/badge.svg?branch=main&amp;event=push" alt="Android CI status"></a>
-  <a href="https://github.com/NyotaFoundry/Mizani/actions/workflows/ios-ci.yml"><img src="https://github.com/NyotaFoundry/Mizani/actions/workflows/ios-ci.yml/badge.svg?branch=main&amp;event=push" alt="iOS CI status"></a>
+  <a href="https://github.com/sagarxettri000/Budget/actions/workflows/android-ci.yml"><img src="https://github.com/sagarxettri000/Budget/actions/workflows/android-ci.yml/badge.svg?branch=main&amp;event=push" alt="Android CI status"></a>
+  <a href="https://github.com/sagarxettri000/Budget/actions/workflows/ios-ci.yml"><img src="https://github.com/sagarxettri000/Budget/actions/workflows/ios-ci.yml/badge.svg?branch=main&amp;event=push" alt="iOS CI status"></a>
   <img src="https://img.shields.io/badge/Android-API%2024%2B-087F72?logo=android&logoColor=white" alt="Android API 24 and newer">
   <img src="https://img.shields.io/badge/Kotlin-087F72?logo=kotlin&logoColor=white" alt="Built with Kotlin">
 </p>
 
-Mizani is an offline-first Android budgeting app. It needs no account: your ledger stays on your device, and core tracking works without a connection. The project now has a Kotlin Multiplatform shared foundation and an early native iOS preview; the iOS client is not yet ready for financial use or App Store distribution.
+Budget is an offline-first Android budgeting app. It needs no account: your ledger stays on your device, and core tracking works without a connection. The project now has a Kotlin Multiplatform shared foundation and an early native iOS preview; the iOS client is not yet ready for financial use or App Store distribution.
 
 The repository also includes an Angular promotional site and report workspace in [`website/`](website/README.md). A CSV opened from a file is processed in the current browser tab. Users may also start an optional QR-paired transfer from the Android app; the app sends a minimized transaction CSV as end-to-end encrypted chunks through a temporary relay, and the browser decrypts it in tab memory. The relay cannot read transaction details. Supported desktop Chrome browsers with a ready on-device model can optionally generate a note from aggregate report totals; there is no remote AI connection.
+
+> **Fork note:** Budget is a modified fork of [Mizani](https://github.com/NyotaFoundry/Mizani) by Paul Ochieng and Nyota Foundry, used under Apache-2.0. See [NOTICE](NOTICE). Upstream brand assets were replaced. Before release, replace the placeholder contact (`feedback@budget.example`), the relay origin (`https://budget.example`) and the store/signing details.
 
 ## What you can do
 
@@ -47,12 +49,12 @@ The repository also includes an Angular promotional site and report workspace in
   and unpaid commitments due within 30 days. Expected income is excluded. If there is not enough
   recorded history, enter a daily spending target instead.
 - **Record different currencies.** Enter income or expenses in another supported currency. When
-  online, Mizani fetches the latest available daily reference rate and saves the source amount,
+  online, Budget fetches the latest available daily reference rate and saves the source amount,
   converted amount, rate and rate date. Reference rates can differ from bank, card or mobile money
   settlement rates.
 - **Keep and move your records.** Export a multi-sheet Excel workbook for analysis (transactions,
   wallets, schedules and plans), or use the transaction-only CSV for compatibility. You can also
-  create and restore a Mizani backup encrypted with a passphrase. CSV and Excel files are not encrypted.
+  create and restore a Budget backup encrypted with a passphrase. CSV and Excel files are not encrypted.
 - **Get a gentle reminder.** A daily local reminder is enabled by default at 8:00 p.m. and can be
   changed or disabled in Settings. You can also opt in to local money check-ins for weekly spending, expected
   income, investment valuation, debt payments and savings goals. Check-ins are frequency-limited,
@@ -61,8 +63,8 @@ The repository also includes an Angular promotional site and report workspace in
 
 ## Brand
 
-The Mizani identity is built around balance, clarity and trust. The interface uses the official
-mark and restrained palette:
+Budget uses a simple “B” mark and the palette below. The mark is a new Budget asset; upstream
+Mizani artwork is not used.
 
 | Color      | Hex                  | Use                                      |
 | ---------- | -------------------- | ---------------------------------------- |
@@ -81,12 +83,12 @@ See the [brand guide](docs/brand/BRAND_GUIDE.md) and [design system](docs/DESIGN
 ## Data and privacy
 
 The ledger and manual investment records are stored locally in a database encrypted with SQLCipher. Its key is protected with
-Android Keystore. Mizani has no user account, cloud sync, advertising or analytics SDK. Money check-ins are calculated on-device
+Android Keystore. Budget has no user account, cloud sync, advertising or analytics SDK. Money check-ins are calculated on-device
 from the local ledger and do not upload financial data or provide investment or debt advice.
 
 Internet access is used when you request a currency rate or check for an app update. Rate requests
 send currency codes only, not transaction amounts or details. Play-installed builds use Google
-Play's in-app update flow: Play checks availability and Mizani can prompt while the app is active;
+Play's in-app update flow: Play checks availability and Budget can prompt while the app is active;
 Google Play controls download and installation. Sideloaded builds use the optional public GitHub
 release check and do not silently download or install updates.
 
@@ -115,8 +117,8 @@ SDK location; that file is intentionally ignored by Git.
 Clone the repository and build with the Gradle wrapper:
 
 ```powershell
-git clone https://github.com/NyotaFoundry/Mizani.git
-cd Mizani
+git clone https://github.com/sagarxettri000/Budget.git
+cd Budget
 .\gradlew.bat :app:assembleDebug
 ```
 
@@ -134,7 +136,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 The **Android CI** workflow runs on pull requests and pushes to <code>main</code>: it tests shared
 rules on the host, runs Android unit tests and builds the debug APK. The separate **iOS CI** workflow
 runs on macOS and builds the SwiftUI preview against the KMP framework, so a broken Apple build is
-caught before release. Its `MizaniCore` package test suite still has a known backlog and is tracked
+caught before release. Its `BudgetCore` package test suite still has a known backlog and is tracked
 separately instead of failing every run. Android instrumentation tests remain a local check because
 they need a disposable emulator and clear its app data. The iOS job verifies compilation and shared
 rules only; the iOS client remains a preview, not a financial app ready for distribution.
@@ -148,7 +150,7 @@ rules only; the iOS client remains a preview, not a financial app ready for dist
 On the supported Mac toolchain, the iOS encrypted-storage package tests run with:
 
 ```sh
-swift test --package-path iosApp/MizaniCore
+swift test --package-path iosApp/BudgetCore
 ```
 
 To run the Android instrumentation suite, connect a disposable emulator and use:
@@ -164,7 +166,7 @@ To run the Android instrumentation suite, connect a disposable emulator and use:
 ### iOS development preview
 
 The repository includes an early native SwiftUI client backed by the KMP `:shared` framework and
-the `MizaniCore` SQLCipher package. It supports local workspace and wallet setup, categorized
+the `BudgetCore` SQLCipher package. It supports local workspace and wallet setup, categorized
 ledger entry, transfers, refunds, adjustments, Activity search, category and income-source
 management, savings goals, and manual investment snapshots, plus a current-month cash-flow and
 spending-by-category summary calculated by shared KMP rules. Full Android Insights parity is not implemented. It remains incomplete
@@ -172,14 +174,14 @@ and must use test data until Apple-platform builds and security checks pass. On 
 required toolchain, compile it for the simulator with:
 
 ```sh
-xcodebuild -project iosApp/Mizani.xcodeproj -scheme Mizani \
+xcodebuild -project iosApp/Budget.xcodeproj -scheme Budget \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
 The Xcode build phase finds a JDK and invokes Gradle through
 <code>scripts/ios/build-shared-framework.sh</code>. This command is a compile check only; open
-<code>iosApp/Mizani.xcodeproj</code>, select an installed simulator and run the app separately to
-exercise its flows. Run `swift test --package-path iosApp/MizaniCore` for the encrypted storage and
+<code>iosApp/Budget.xcodeproj</code>, select an installed simulator and run the app separately to
+exercise its flows. Run `swift test --package-path iosApp/BudgetCore` for the encrypted storage and
 repository package tests. The target is not ready for financial use or App Store submission; see the
 [iOS readiness checklist](docs/IOS_APP_STORE_READINESS.md) for required implementation and review
 work. iOS build and simulator checks require macOS and Xcode.
@@ -196,11 +198,11 @@ The output is <code>app/build/outputs/apk/release/app-release-unsigned.apk</code
 shrink code and resources and package only ARM native libraries; debug builds also include emulator
 ABIs and development code. The release APK must be signed before Android can install or distribute
 it. For this repository, release signing is configured with the four
-<code>MIZANI_RELEASE_*</code> Gradle properties.
+<code>BUDGET_RELEASE_*</code> Gradle properties.
 
-Set <code>mizaniVersionName</code> in <code>gradle.properties</code> using
+Set <code>budgetVersionName</code> in <code>gradle.properties</code> using
 <code>MAJOR.MINOR.PATCH</code>; Gradle derives Android’s <code>versionCode</code> from it. A release
-build is unsigned unless all four <code>MIZANI*RELEASE*\*</code> signing properties are configured.
+build is unsigned unless all four <code>BUDGET*RELEASE*\*</code> signing properties are configured.
 Keep signing credentials outside the repository. See [security guidance](docs/SECURITY.md) before
 preparing a release. Track pending changes in the [changelog](CHANGELOG.md); during release
 preparation, move them into a dated section matching the Gradle version. Use the [Play Store
@@ -209,13 +211,13 @@ listing, and staged-rollout gates.
 
 ## Project structure
 
-Mizani has an Android app module, a Kotlin Multiplatform library, a native iOS preview, and an Angular website:
+Budget has an Android app module, a Kotlin Multiplatform library, a native iOS preview, and an Angular website:
 
 | Project path | Responsibility |
 | ------------ | -------------- |
 | <code>:app</code> | Complete Android application: Compose UI, encrypted Room storage, repositories, analytics and platform services. |
 | <code>:shared</code> | Platform-independent money types and decimal parsing, featured country/currency defaults, finance enums, ledger validation, balances, search, and analytics rules consumed by Android and iOS. |
-| <code>iosApp/</code> | Native SwiftUI development preview, with local storage in <code>MizaniCore</code> and shared rules from <code>MizaniShared</code>. |
+| <code>iosApp/</code> | Native SwiftUI development preview, with local storage in <code>BudgetCore</code> and shared rules from <code>BudgetShared</code>. |
 | <code>website/</code> | Angular promotional site and CSV analysis page with a temporary encrypted QR-transfer relay; no account, ledger sync, or provider API-key integration. |
 | <code>scripts/ios/</code> | Xcode build helper for locating the local JDK and compiling the shared framework. |
 
@@ -264,28 +266,20 @@ contract](docs/ARCHITECTURE_CONTRACT.md) when changing the app.
 - [Brand guide](docs/brand/BRAND_GUIDE.md)
 - [Illustration and asset credits](docs/ASSET_CREDITS.md)
 
-## ❤️ Support Mizani
+## Upstream and attribution
 
-Mizani is an open-source project built and maintained by **Nyota Foundry**.
+Budget is a modified fork of [Mizani](https://github.com/NyotaFoundry/Mizani), originally created by Paul Ochieng and maintained by Nyota Foundry under the Apache License 2.0. The original Mizani name, logo and brand assets are not used in Budget. See [NOTICE](NOTICE) and [asset credits](docs/ASSET_CREDITS.md).
 
-If Mizani is useful to you and you'd like to support continued development,
-testing, documentation, design, and maintenance, you can support Nyota
-Foundry on Patreon.
+## Fork setup notes
 
-👉 [Support Nyota Foundry on Patreon](https://www.patreon.com/NyotaFoundry)
-
-Support is completely optional. Mizani's core open-source features remain
-freely available to everyone.
+- The app, website and packages are renamed to **Budget** (`com.budget.money`).
+- Upstream brand images, app screenshots and the Google Play badge were replaced or removed. Website previews use new stylised mockups.
+- The legal contact is a placeholder: `feedback@budget.example`. Replace it with a monitored address before sharing builds or publishing legal pages.
+- The QR transfer origin is a placeholder: `https://budget.example`. Replace it with your deployed HTTPS website origin in the Android app, website and tests before enabling transfers.
+- Some documents under `docs/` are upstream audit and verification records. Re-run all checks, store reviews and legal reviews for this fork before release.
 
 ## License
 
-Mizani's original source code and executable forms of that code are licensed
-under Apache-2.0. You may fork, modify, and redistribute them under the terms
-in [LICENSE](LICENSE). Preserve the original developer and project attribution
-in [NOTICE](NOTICE), and mark files you modify as required by the license.
+Budget is a modified derivative of Mizani. The original Mizani source code and executable forms are Copyright 2026 Paul Ochieng and licensed under Apache-2.0; Budget modifications are provided under the same license. You may fork, modify, and redistribute them under the terms in [LICENSE](LICENSE). Preserve the original developer and project attribution in [NOTICE](NOTICE), and mark modified files as required by the license.
 
-The Apache license does not cover third-party libraries or artwork, or grant
-rights to Mizani's name, logo, or other trademarks. Their separate terms are in
-[Third-party notices](docs/THIRD_PARTY_NOTICES.md) and [Asset credits](docs/ASSET_CREDITS.md).
-The [Terms of Service](docs/TERMS_OF_SERVICE.md) govern use of official Mizani
-app releases and do not narrow rights granted by Apache-2.0.
+The Apache license does not cover third-party libraries or artwork, or grant rights to the Mizani name, logo, or other trademarks. Budget does not use the Mizani brand assets. Their separate terms are in [Third-party notices](docs/THIRD_PARTY_NOTICES.md) and [Asset credits](docs/ASSET_CREDITS.md). The [Terms of Service](docs/TERMS_OF_SERVICE.md) govern use of official Budget app releases and do not narrow rights granted by Apache-2.0.

@@ -1,4 +1,4 @@
-// Top-level build file for Mizani.
+// Top-level build file for Budget.
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.kotlin.multiplatform.library) apply false

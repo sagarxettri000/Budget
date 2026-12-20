@@ -14,7 +14,7 @@ beforeEach(() => {
   fetchCount = 0;
   process.env.UPSTASH_REDIS_REST_URL = 'https://redis.test.invalid';
   process.env.UPSTASH_REDIS_REST_TOKEN = 'test-token';
-  process.env.TRANSFER_ALLOWED_ORIGINS = 'https://mizani.test';
+  process.env.TRANSFER_ALLOWED_ORIGINS = 'https://budget.test';
   globalThis.fetch = async (_url, options) => {
     fetchCount += 1;
     assert.equal(options.headers.Authorization, 'Bearer test-token');
@@ -104,7 +104,7 @@ test('accepts only configured canonical HTTPS browser origins', async () => {
   const allowed = await call({ method: 'POST', body: { action: 'create', version: 1, webPublicKey } });
   assert.equal(allowed.response.statusCode, 201);
 
-  for (const origin of ['http://mizani.test', 'https://mizani.test/path', 'null', 'https://other.test']) {
+  for (const origin of ['http://budget.test', 'https://budget.test/path', 'null', 'https://other.test']) {
     const result = await call({ method: 'POST', body: { action: 'create', version: 1, webPublicKey }, origin });
     assert.equal(result.response.statusCode, 403, `expected ${origin} to be rejected`);
   }
@@ -165,7 +165,7 @@ test('limits session creation by client IP without storing a plain IP address', 
   assert.equal([...redis.keys()].some((key) => key.includes('192.0.2.1')), false);
 });
 
-async function call({ method, body, authorization, origin = 'https://mizani.test', query = {}, ip = '192.0.2.1', forwardedHost = 'mizani.test', forwardedProtocol = 'https' }) {
+async function call({ method, body, authorization, origin = 'https://budget.test', query = {}, ip = '192.0.2.1', forwardedHost = 'budget.test', forwardedProtocol = 'https' }) {
   const response = {
     statusCode: 0,
     headers: new Headers(),

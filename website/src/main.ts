@@ -3,8 +3,8 @@ import { appConfig } from './app/app.config';
 import { AppComponent } from './app/app.component';
 
 bootstrapApplication(AppComponent, appConfig).catch(() => {
-  const root = document.querySelector('mizani-root');
+  const root = document.querySelector('budget-root');
   if (root) {
-    root.textContent = 'Mizani could not open this page. Refresh to try again.';
+    root.textContent = 'Budget could not open this page. Refresh to try again.';
   }
 });

@@ -1,4 +1,18 @@
-# Changelog
+# Budget changelog
+
+Budget is a modified fork of Mizani. Upstream entries are kept unchanged below for history.
+
+## [Budget fork] - 2026-12-20
+
+### Changed
+
+- Rename the project, app, packages, website, resources and documentation from Mizani to Budget.
+- Replace upstream brand artwork, demo screenshots, the Google Play badge and funding links with Budget-branded assets, generated mockups and GitHub release links.
+- Update legal pages and provider text for the fork. The contact address and relay origin are placeholders that must be set before release.
+
+---
+
+# Upstream changelog (Mizani)
 
 Notable changes to Mizani are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and release versions follow the `MAJOR.MINOR.PATCH` format used by Gradle.
 

@@ -22,8 +22,8 @@ cash-flow summary and category attribution call the shared analytics rules. Do n
 ## Package layout
 
 ```text
-com.mizani.money (Android :app)
-|-- MizaniApplication.kt            application + SQLCipher native load + container
+com.budget.money (Android :app)
+|-- BudgetApplication.kt            application + SQLCipher native load + container
 |-- MainActivity.kt                 FragmentActivity, theme, root routing, lock lifecycle
 |-- di/AppContainer.kt              explicit dependency graph (manual DI)
 |-- core/
@@ -53,8 +53,8 @@ com.mizani.money (Android :app)
 ```text
 :app      Android application (Jetpack Compose + Room/SQLCipher)
 :shared   KMP library (money/currency/country/category catalogs, finance, analytics, app-lock and search rules)
-iosApp/   Native SwiftUI client consuming MizaniShared and MizaniCore
-iosApp/MizaniCore/  Native encrypted database, validated repository and macOS tests
+iosApp/   Native SwiftUI client consuming BudgetShared and BudgetCore
+iosApp/BudgetCore/  Native encrypted database, validated repository and macOS tests
 scripts/ios/ Xcode build helper for the shared framework integration
 ```
 
@@ -69,8 +69,8 @@ Platform integration direction:
 
 ```
 :app    -> :shared
-iosApp  -> MizaniShared framework from :shared
-iosApp  -> MizaniCore Swift package for native storage
+iosApp  -> BudgetShared framework from :shared
+iosApp  -> BudgetCore Swift package for native storage
 ```
 
 - `:shared` common code has no Android, Apple, or Compose dependency and is covered by common tests
@@ -92,7 +92,7 @@ iosApp  -> MizaniCore Swift package for native storage
 - Investment asset types, draft validation, and checked active-portfolio totals live in KMP; platform
   repositories persist manual snapshots in their respective encrypted local stores.
 - `core.time` is currently Android/JVM-only and has not been moved to common code.
-- `MizaniCore` owns native iOS SQLCipher and Keychain storage and the initial validated ledger
+- `BudgetCore` owns native iOS SQLCipher and Keychain storage and the initial validated ledger
   repository. Its schema migration seeds the shared category catalog while retaining transaction
   category references and advances v2 databases to v3 with income-source storage, v3 to v4 with
   goal/contribution storage, and v4 to v5 with manual investment snapshots, without rewriting existing

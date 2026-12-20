@@ -1,40 +1,39 @@
-# Mizani Terms of Service
+# Budget Terms of Service
 
-**Version:** 2026-12-07-1
-**Effective:** 7 December 2026
-**Provider:** Nyota Foundry
-**Address:** Kampala, Uganda
-**Contact:** paul.ochieng.dev@gmail.com
+**Version:** 2026-12-20-1
+**Effective:** 20 December 2026
+**Provider:** Budget contributors
+**Contact:** feedback@budget.example
 
-These Terms apply when you install or use Mizani. By tapping **Agree and continue** during setup, or after accepting a new version in the app, you agree to these Terms. Read them before proceeding.
+These Terms apply when you install or use Budget. By tapping **Agree and continue** during setup, or after accepting a new version in the app, you agree to these Terms. Read them before proceeding.
 
 ## 1. Provider and contact
 
-Provider: Nyota Foundry. Address: Kampala, Uganda. Contact: paul.ochieng.dev@gmail.com.
+Provider: Budget contributors. Contact: feedback@budget.example.
 
-## 2. Who may use Mizani
+## 2. Who may use Budget
 
-You must be able to enter a binding agreement under the law where you live. If you are below the age of legal capacity, use Mizani only with permission from a parent or legal guardian.
+You must be able to enter a binding agreement under the law where you live. If you are below the age of legal capacity, use Budget only with permission from a parent or legal guardian.
 
 ## 3. What the app provides
 
-Mizani is a personal budgeting and record-keeping tool. It helps you organize financial information that you choose to enter, including manual investment snapshots, and view summaries on your device. It is not a bank, payment service, lender, investment adviser, credit-scoring service, accounting service, or tax service. It does not move, hold, or safeguard money for you. Investment snapshots do not connect to providers, place orders, or change wallet balances.
+Budget is a personal budgeting and record-keeping tool. It helps you organize financial information that you choose to enter, including manual investment snapshots, and view summaries on your device. It is not a bank, payment service, lender, investment adviser, credit-scoring service, accounting service, or tax service. It does not move, hold, or safeguard money for you. Investment snapshots do not connect to providers, place orders, or change wallet balances.
 
 The app does not provide financial, investment, legal, accounting, or tax advice. Its displays are not a recommendation or a promise that funds will be available. Check important decisions against your own records and appropriate professional advice.
 
 ## 4. Your information and device
 
-Mizani does not require an account or provide cloud sync. Your ledger is encrypted and stored on your device. If you choose the secure website transfer, the app sends a minimized transaction export encrypted for the paired browser through a temporary relay; the website report opens in that browser tab. You are responsible for securing your device and keeping exports and backups safe. The [Privacy Notice](PRIVACY_NOTICE.md) explains this optional transfer and other network requests.
+Budget does not require an account or provide cloud sync. Your ledger is encrypted and stored on your device. If you choose the secure website transfer, the app sends a minimized transaction export encrypted for the paired browser through a temporary relay; the website report opens in that browser tab. You are responsible for securing your device and keeping exports and backups safe. The [Privacy Notice](PRIVACY_NOTICE.md) explains this optional transfer and other network requests.
 
-Mizani uses Android's secure-window setting to block ordinary screenshots, screen recordings, and capture on non-secure displays. This platform control cannot stop a camera or a compromised device, and its behavior depends on Android and the device maker.
+Budget uses Android's secure-window setting to block ordinary screenshots, screen recordings, and capture on non-secure displays. This platform control cannot stop a camera or a compromised device, and its behavior depends on Android and the device maker.
 
-Mizani enables a daily reminder by default at setup. You can change or turn it off in Settings. When enabled, Mizani checks the ledger on this device and can show a generic notification when no income, expense, or refund has been recorded that day. It does not send your ledger to a reminder service.
+Budget enables a daily reminder by default at setup. You can change or turn it off in Settings. When enabled, Budget checks the ledger on this device and can show a generic notification when no income, expense, or refund has been recorded that day. It does not send your ledger to a reminder service.
 
 Enter information you are entitled to use. Avoid putting another person’s sensitive details in a payee or note unless you have a valid reason and permission to do so.
 
 ## 5. Currency conversion
 
-If you record a transaction in a currency different from your workspace currency, Mizani may request the latest available daily reference rate for that currency pair from Frankfurter. The request contains the currency codes, not the amount, payee, note, or transaction date. The app saves the rate and its published date with the converted transaction.
+If you record a transaction in a currency different from your workspace currency, Budget may request the latest available daily reference rate for that currency pair from Frankfurter. The request contains the currency codes, not the amount, payee, note, or transaction date. The app saves the rate and its published date with the converted transaction.
 
 Reference rates can be delayed, revised, unavailable, or different from the rate applied by a bank, card network, cash exchange, or payment provider. They do not include fees or margins. Review the displayed conversion and correct it if needed. Do not rely on it for settlement, trading, tax, or regulatory reporting.
 
@@ -44,22 +43,22 @@ You are responsible for the accuracy and lawful use of information you enter, fo
 
 ## 7. Exports and backups
 
-A CSV export and an Excel workbook are human-readable and are not encrypted. The CSV contains transaction-ledger records; the workbook and encrypted backup also contain manual investment snapshots. Files you save outside Mizani may be copied, backed up, or processed by the destination service under its own terms. The app cannot remove copies outside its private storage. A Mizani backup is encrypted with the passphrase you choose; if you lose that passphrase, the backup cannot be restored.
+A CSV export and an Excel workbook are human-readable and are not encrypted. The CSV contains transaction-ledger records; the workbook and encrypted backup also contain manual investment snapshots. Files you save outside Budget may be copied, backed up, or processed by the destination service under its own terms. The app cannot remove copies outside its private storage. A Budget backup is encrypted with the passphrase you choose; if you lose that passphrase, the backup cannot be restored.
 
-If you choose **Send to website for analysis**, Mizani creates a temporary CSV containing only transaction dates, types, amounts, currencies, fees and category names. It excludes wallet names, payees, notes, income sources, transaction IDs, provider references, schedules, investments and backups. The app requires your PIN and a separate confirmation before sending. The paired browser decrypts the data in its current tab; the relay stores ciphertext for up to ten minutes and cannot read it. The browser report is held in memory and can be cleared or closed. This is a one-time transfer, not account sync. The website's hosting and relay providers may process technical metadata and may retain backup data beyond the relay expiry; see the website Privacy Notice.
+If you choose **Send to website for analysis**, Budget creates a temporary CSV containing only transaction dates, types, amounts, currencies, fees and category names. It excludes wallet names, payees, notes, income sources, transaction IDs, provider references, schedules, investments and backups. The app requires your PIN and a separate confirmation before sending. The paired browser decrypts the data in its current tab; the relay stores ciphertext for up to ten minutes and cannot read it. The browser report is held in memory and can be cleared or closed. This is a one-time transfer, not account sync. The website's hosting and relay providers may process technical metadata and may retain backup data beyond the relay expiry; see the website Privacy Notice.
 
-Automatic device backup is disabled. Deleting all local data cannot be undone without a backup. Uninstalling Mizani can permanently remove your records. Export a backup first if you want to keep a copy.
+Automatic device backup is disabled. Deleting all local data cannot be undone without a backup. Uninstalling Budget can permanently remove your records. Export a backup first if you want to keep a copy.
 
 ## 8. App rights and changes
 
-These Terms govern use of official Mizani app releases. Rights to use, modify, and distribute Mizani's covered source code and executable forms are granted under the Apache License, Version 2.0, as described in the repository's LICENSE and NOTICE files; these Terms do not narrow those rights. That license does not grant rights to the Mizani name, logo, or third-party materials, which remain subject to their own notices and terms.
+These Terms govern use of official Budget app releases. Budget is a modified fork of [Mizani](https://github.com/NyotaFoundry/Mizani). The original Mizani source code is Copyright 2026 Paul Ochieng and licensed under the Apache License, Version 2.0. Budget modifications are provided under the same license; these Terms do not narrow those rights. The upstream license does not grant rights to the Mizani name, logo, or third-party materials, which remain subject to their own notices and terms.
 
-We may update, change, or discontinue app features. If a change materially revises these Terms, the app will show the revised Terms and ask you to accept them before continuing to use the app. You can stop using Mizani and delete your local data at any time.
+We may update, change, or discontinue app features. If a change materially revises these Terms, the app will show the revised Terms and ask you to accept them before continuing to use the app. You can stop using Budget and delete your local data at any time.
 
 ## 9. Service limits and legal rights
 
-Mizani is provided without a promise that it will always be available, error-free, or suitable for every device or purpose. To the extent allowed by law, the provider is not responsible for indirect loss caused by relying on an entry, summary, conversion rate, lost device, or export. Nothing in these Terms limits a right or remedy that applicable law does not allow us to limit, including mandatory consumer protections.
+Budget is provided without a promise that it will always be available, error-free, or suitable for every device or purpose. To the extent allowed by law, the provider is not responsible for indirect loss caused by relying on an entry, summary, conversion rate, lost device, or export. Nothing in these Terms limits a right or remedy that applicable law does not allow us to limit, including mandatory consumer protections.
 
 ## 10. Applicable law and questions
 
-Mandatory laws that apply where you live continue to apply. No governing-law choice in this draft removes those protections. For questions about these Terms, contact paul.ochieng.dev@gmail.com.
+Mandatory laws that apply where you live continue to apply. No governing-law choice in this draft removes those protections. For questions about these Terms, contact feedback@budget.example.

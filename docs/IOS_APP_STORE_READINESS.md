@@ -1,5 +1,8 @@
 # iOS and App Store readiness
 
+> **Fork note:** This record was inherited from upstream Mizani. Repeat every relevant check for this fork's own package ID, legal identity, signing key, listings and hosting before release.
+
+
 **Status:** Not ready for financial use or App Store submission. Reviewed against Apple and Kotlin
 official guidance on 14 November 2026.
 
@@ -71,7 +74,7 @@ Foreign-currency transaction entry and several Android financial features are st
 - **Publisher eligibility:** Apple guideline 3.2.1(viii) says apps used for financial trading,
   investing, or money management should come from the financial institution performing those
   services. Guideline 5.1.1(ix) also addresses apps that require sensitive user information and
-  legal-entity submission. Confirm Mizani's classification and the appropriate publisher with
+  legal-entity submission. Confirm Budget's classification and the appropriate publisher with
   Apple and qualified counsel before creating a release listing.
 - **Encryption/export compliance:** if the production iOS app incorporates encryption, answer the
   App Store Connect export-compliance questions for the actual algorithms and distribution
