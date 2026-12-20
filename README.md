@@ -20,8 +20,6 @@ Budget is an offline-first Android budgeting app. It needs no account: your ledg
 
 The repository also includes an Angular promotional site and report workspace in [`website/`](website/README.md). A CSV opened from a file is processed in the current browser tab. Users may also start an optional QR-paired transfer from the Android app; the app sends a minimized transaction CSV as end-to-end encrypted chunks through a temporary relay, and the browser decrypts it in tab memory. The relay cannot read transaction details. Supported desktop Chrome browsers with a ready on-device model can optionally generate a note from aggregate report totals; there is no remote AI connection.
 
-> **Fork note:** Budget is a modified fork of [Mizani](https://github.com/NyotaFoundry/Mizani) by Paul Ochieng and Nyota Foundry, used under Apache-2.0. See [NOTICE](NOTICE). Upstream brand assets were replaced. Before release, replace the placeholder contact (`feedback@budget.example`), the relay origin (`https://budget.example`) and the store/signing details.
-
 ## Download for Android
 
 <p>
@@ -83,8 +81,7 @@ not download or install an update without your action.
 
 ## Brand
 
-Budget uses a simple “B” mark and the palette below. The mark is a new Budget asset; upstream
-Mizani artwork is not used.
+Budget uses a simple “B” mark and the palette below.
 
 | Color      | Hex                  | Use                                      |
 | ---------- | -------------------- | ---------------------------------------- |
@@ -294,22 +291,17 @@ contract](docs/ARCHITECTURE_CONTRACT.md) when changing the app.
 - [Brand guide](docs/brand/BRAND_GUIDE.md)
 - [Illustration and asset credits](docs/ASSET_CREDITS.md)
 
-## Upstream and attribution
-
-Budget is a modified fork of [Mizani](https://github.com/NyotaFoundry/Mizani), originally created by Paul Ochieng and maintained by Nyota Foundry under the Apache License 2.0. The original Mizani name, logo and brand assets are not used in Budget. See [NOTICE](NOTICE) and [asset credits](docs/ASSET_CREDITS.md).
-
-## Fork setup notes
+## Release setup notes
 
 - The website and README download links use `https://github.com/sagarxettri000/Budget/releases/latest/download/Budget.apk`, which redirects to the latest release asset named `Budget.apk`.
 - The **Android Release** workflow (`.github/workflows/android-release.yml`) runs on tags that start with `v` and on manual dispatch. It runs the shared and app unit tests, builds the release APK, signs it with the `BUDGET_RELEASE_KEY_PK8_BASE64` and `BUDGET_RELEASE_CERT_PEM_BASE64` secrets, publishes `Budget.apk` plus `Budget.apk.sha256` with release notes, and commits both files to the root of `main`. It pushes with the workflow token, so keep the workflow `contents: write` permission. Keep the signing key safe; future releases must use the same key to update installed builds.
-- The app, website and packages are renamed to **Budget** (`com.budget.money`).
-- Upstream brand images, app screenshots and the Google Play badge were replaced or removed. Website previews use new stylised mockups.
+- Website previews use stylised mockups.
 - The legal contact is a placeholder: `feedback@budget.example`. Replace it with a monitored address before sharing builds or publishing legal pages.
 - The QR transfer origin is a placeholder: `https://budget.example`. Replace it with your deployed HTTPS website origin in the Android app, website and tests before enabling transfers.
-- Some documents under `docs/` are upstream audit and verification records. Re-run all checks, store reviews and legal reviews for this fork before release.
+- Some documents under `docs/` are audit and verification records. Re-run all checks, store reviews and legal reviews before release.
 
 ## License
 
-Budget is a modified derivative of Mizani. The original Mizani source code and executable forms are Copyright 2026 Paul Ochieng and licensed under Apache-2.0; Budget modifications are provided under the same license. You may fork, modify, and redistribute them under the terms in [LICENSE](LICENSE). Preserve the original developer and project attribution in [NOTICE](NOTICE), and mark modified files as required by the license.
+Budget is provided under the Apache License 2.0. You may use, modify, and redistribute it under the terms in [LICENSE](LICENSE). See [NOTICE](NOTICE) for license information.
 
-The Apache license does not cover third-party libraries or artwork, or grant rights to the Mizani name, logo, or other trademarks. Budget does not use the Mizani brand assets. Their separate terms are in [Third-party notices](docs/THIRD_PARTY_NOTICES.md) and [Asset credits](docs/ASSET_CREDITS.md). The [Terms of Service](docs/TERMS_OF_SERVICE.md) govern use of official Budget app releases and do not narrow rights granted by Apache-2.0.
+The Apache license does not cover third-party libraries or artwork. Their separate terms are in [Third-party notices](docs/THIRD_PARTY_NOTICES.md) and [Asset credits](docs/ASSET_CREDITS.md). The [Terms of Service](docs/TERMS_OF_SERVICE.md) govern use of official Budget app releases and do not narrow rights granted by Apache-2.0.
