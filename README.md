@@ -22,6 +22,23 @@ The repository also includes an Angular promotional site and report workspace in
 
 > **Fork note:** Budget is a modified fork of [Mizani](https://github.com/NyotaFoundry/Mizani) by Paul Ochieng and Nyota Foundry, used under Apache-2.0. See [NOTICE](NOTICE). Upstream brand assets were replaced. Before release, replace the placeholder contact (`feedback@budget.example`), the relay origin (`https://budget.example`) and the store/signing details.
 
+## Download for Android
+
+<p>
+  <a href="https://github.com/sagarxettri000/Budget/releases/latest/download/Budget.apk"><strong>Download Budget.apk for Android</strong></a>
+</p>
+
+That link downloads the latest signed APK directly from GitHub. Budget is not on Google Play.
+
+1. Open the link on your Android phone.
+2. Open the downloaded `Budget.apk` file.
+3. If Android asks, allow installs from your browser or file manager, then tap **Install**.
+
+Budget needs Android 7.0 (API 24) or newer and runs on ARM64 and 32-bit ARM phones. Each release
+has a SHA-256 checksum on the [releases page](https://github.com/sagarxettri000/Budget/releases).
+After install, open **More → About & privacy** to check for a newer GitHub release. The app will
+not download or install an update without your action.
+
 ## What you can do
 
 - **Track money in and out.** Record income and expenses, with transfers, refunds and balance
@@ -204,7 +221,14 @@ Set <code>budgetVersionName</code> in <code>gradle.properties</code> using
 <code>MAJOR.MINOR.PATCH</code>; Gradle derives Android’s <code>versionCode</code> from it. A release
 build is unsigned unless all four <code>BUDGET*RELEASE*\*</code> signing properties are configured.
 Keep signing credentials outside the repository. See [security guidance](docs/SECURITY.md) before
-preparing a release. Track pending changes in the [changelog](CHANGELOG.md); during release
+preparing a release.
+
+The **Android Release** workflow builds, signs and publishes `Budget.apk` when you push a tag that
+matches `budgetVersionName` (for example `v1.14.1`), or when you run it manually. It needs the
+`BUDGET_RELEASE_KEY_PK8_BASE64` and `BUDGET_RELEASE_CERT_PEM_BASE64` repository secrets. Use the
+same signing key for every release so installed builds can update.
+
+Track pending changes in the [changelog](CHANGELOG.md); during release
 preparation, move them into a dated section matching the Gradle version. Use the [Play Store
 release checklist](docs/PLAY_STORE_RELEASE_CHECKLIST.md) for the account, legal, signing, QA,
 listing, and staged-rollout gates.
@@ -272,6 +296,8 @@ Budget is a modified fork of [Mizani](https://github.com/NyotaFoundry/Mizani), o
 
 ## Fork setup notes
 
+- The website and README download links use `https://github.com/sagarxettri000/Budget/releases/latest/download/Budget.apk`, which redirects to the latest release asset named `Budget.apk`.
+- The **Android Release** workflow (`.github/workflows/android-release.yml`) runs on tags that start with `v` and on manual dispatch. It runs the shared and app unit tests, builds the release APK, signs it with the `BUDGET_RELEASE_KEY_PK8_BASE64` and `BUDGET_RELEASE_CERT_PEM_BASE64` secrets, and publishes `Budget.apk` plus `Budget.apk.sha256` with release notes. Keep the signing key safe; future releases must use the same key to update installed builds.
 - The app, website and packages are renamed to **Budget** (`com.budget.money`).
 - Upstream brand images, app screenshots and the Google Play badge were replaced or removed. Website previews use new stylised mockups.
 - The legal contact is a placeholder: `feedback@budget.example`. Replace it with a monitored address before sharing builds or publishing legal pages.

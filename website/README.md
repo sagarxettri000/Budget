@@ -7,6 +7,8 @@ Android Gradle build and has no account system or cloud ledger sync.
 > **Fork setup:** The relay origin is the placeholder `https://budget.example`. Change it in
 > `src/app/services/transfer-crypto.ts`, `lib/transfer-relay.ts`, the Android transfer client, and
 > tests to your deployed HTTPS origin. Replace the placeholder legal contact before publishing.
+> The Download links point to the latest GitHub Release asset:
+> `https://github.com/sagarxettri000/Budget/releases/latest/download/Budget.apk`.
 
 ## Requirements
 
@@ -78,7 +80,7 @@ Before assigning the production domain, deploy a Preview and confirm:
 - Request bodies and authorization headers are not logged; the configured Vercel WAF rate limit is
   active; and provider backup and retention settings have been reviewed.
 - The origin in `src/app/services/transfer-crypto.ts` matches the deployed website host.
-- The Android download link resolves to the intended GitHub Releases page or store listing.
+- The Android download link resolves to the latest signed `Budget.apk` asset on GitHub Releases.
 
 Vercel previews and deployments can be rolled back by promoting a previous successful deployment in
 the Vercel dashboard. No production deployment has been configured or performed from this repository.

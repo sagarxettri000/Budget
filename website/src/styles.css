@@ -64,6 +64,8 @@ main:focus { outline: none; }
 .header-inner nav a:not(:hover), .site-footer nav a:not(:hover) { text-decoration: none; }
 .header-inner nav .nav-report { padding: .4rem .85rem; border: 1px solid var(--line); border-radius: .25rem; }
 .header-inner nav .nav-report:is(:hover, .nav-active) { color: var(--teal); background: var(--mist); }
+.header-inner nav .nav-download { padding: .4rem .85rem; color: white; background: var(--deep); border: 1px solid var(--deep); border-radius: .25rem; }
+.header-inner nav .nav-download:hover { background: var(--teal); border-color: var(--teal); }
 .menu-toggle { display: none; }
 
 .site-footer { color: #dee9e1; background: #102722; }
@@ -124,6 +126,7 @@ main:focus { outline: none; }
 .hero-text h1 em, .home-page h2 em, .analysis-intro h1 em, .legal-page h1 em { font-weight: 400; }
 .hero-description { max-width: 36ch; margin-block: 1.5rem 1.75rem; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.25rem); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; }
+.download-note { max-width: 42ch; margin-top: .9rem; color: var(--muted); font-size: .9rem; }
 .play-store-badge { display: inline-flex; flex: 0 0 auto; width: 10rem; max-width: 100%; border-radius: .45rem; }
 .play-store-badge img { width: 100%; height: auto; }
 .play-store-badge:focus-visible { outline-color: var(--accent); }
@@ -341,7 +344,7 @@ main:focus { outline: none; }
   .menu-toggle { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .4rem .7rem; color: var(--ink); border: 1px solid var(--line); border-radius: .25rem; background: transparent; font-size: .9rem; font-weight: 700; cursor: pointer; }
   .header-inner nav { position: absolute; inset: 100% 0 auto; display: none; align-items: stretch; padding: .7rem var(--gutter) .95rem; border-block: 1px solid var(--line); background: var(--paper); }
   .header-inner nav.mobile-menu-open { display: grid; gap: .2rem; }
-  .header-inner nav .nav-report { justify-self: start; margin-top: .2rem; }
+  .header-inner nav .nav-report, .header-inner nav .nav-download { justify-self: start; margin-top: .2rem; }
   .footer-inner { grid-template-columns: 1fr; gap: .8rem; }
   .hero-layout, .split-heading, .app-explorer, .offline-spread, .report-story-inner, .analysis-intro, .report-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-layout { gap: 0; min-height: unset; }

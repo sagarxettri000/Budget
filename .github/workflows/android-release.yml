@@ -1,0 +1,198 @@
+name: 'Android Release'
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, for example v1.14.1. Leave empty to use v + budgetVersionName.'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, sign and publish the Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            gradle/wrapper/gradle-wrapper.properties
+            gradle/libs.versions.toml
+            gradle.properties
+            settings.gradle.kts
+            build.gradle.kts
+            app/build.gradle.kts
+            shared/build.gradle.kts
+
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: ''
+
+      - name: Install Android 17 API 37.0 platform
+        run: android sdk install --canary platforms/android-37.0
+
+      - name: Resolve release version
+        id: version
+        shell: bash
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^budgetVersionName=//p' gradle.properties | tr -d '\r')"
+          if ! [[ "$VERSION" =~ ^(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]; then
+            echo "::error::budgetVersionName is not MAJOR.MINOR.PATCH: $VERSION"
+            exit 1
+          fi
+          TAG="${INPUT_TAG:-v$VERSION}"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Release tag $TAG does not match budgetVersionName $VERSION"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Preparing Budget $VERSION ($TAG)"
+
+      - name: Restore release signing key
+        shell: bash
+        env:
+          KEY_PK8_BASE64: ${{ secrets.BUDGET_RELEASE_KEY_PK8_BASE64 }}
+          CERT_PEM_BASE64: ${{ secrets.BUDGET_RELEASE_CERT_PEM_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEY_PK8_BASE64" ] || [ -z "$CERT_PEM_BASE64" ]; then
+            echo "::error::Set BUDGET_RELEASE_KEY_PK8_BASE64 and BUDGET_RELEASE_CERT_PEM_BASE64 repository secrets before publishing."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/signing"
+          chmod 700 "$RUNNER_TEMP/signing"
+          printf '%s' "$KEY_PK8_BASE64" | base64 -d > "$RUNNER_TEMP/signing/key.pk8"
+          printf '%s' "$CERT_PEM_BASE64" | base64 -d > "$RUNNER_TEMP/signing/cert.pem"
+          chmod 600 "$RUNNER_TEMP/signing/key.pk8" "$RUNNER_TEMP/signing/cert.pem"
+
+      - name: Build and test release APK
+        run: bash ./gradlew --no-daemon --console=plain :shared:testAndroidHostTest :app:testDebugUnitTest :app:assembleRelease
+
+      - name: Sign release APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          if [ ! -f "$APK" ]; then
+            echo "::error::Release APK was not found at $APK"
+            find app/build/outputs -maxdepth 5 -type f || true
+            exit 1
+          fi
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          APKSIGNER="$(command -v apksigner || true)"
+          if [ -z "$APKSIGNER" ] && [ -n "$SDK_ROOT" ]; then
+            APKSIGNER="$(find "$SDK_ROOT" -type f -name apksigner 2>/dev/null | sort | tail -n 1)"
+          fi
+          if [ -z "$APKSIGNER" ] || [ ! -x "$APKSIGNER" ]; then
+            echo "::error::apksigner was not found in the Android SDK build-tools"
+            exit 1
+          fi
+          "$APKSIGNER" sign \
+            --key "$RUNNER_TEMP/signing/key.pk8" \
+            --cert "$RUNNER_TEMP/signing/cert.pem" \
+            --out dist/Budget.apk "$APK"
+          "$APKSIGNER" verify --verbose --print-certs dist/Budget.apk
+          sha256sum dist/Budget.apk | tee dist/Budget.apk.sha256
+          ls -lh dist/Budget.apk
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          CHECKSUM="$(cut -d' ' -f1 dist/Budget.apk.sha256)"
+          cat > "$RUNNER_TEMP/release-notes.md" <<EOF
+          # Budget ${VERSION} for Android
+
+          Offline-first personal budgeting app. No account needed.
+
+          ## Install
+          1. Download \`Budget.apk\` on your Android phone.
+          2. Open the downloaded file.
+          3. If Android asks, allow installs from your browser or file manager, then tap **Install**.
+
+          - Requires Android 7.0 (API 24) or newer.
+          - Runs on ARM64 and 32-bit ARM phones.
+          - Signed by Budget contributors. Not published on Google Play.
+          - SHA-256: \`${CHECKSUM}\`
+
+          Check the checksum with \`sha256sum Budget.apk\` or \`certutil -hashfile Budget.apk SHA256\`.
+
+          _Budget is a modified fork of Mizani under Apache-2.0. See the repository NOTICE and LICENSE._
+          EOF
+
+          API="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          AUTH=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28")
+
+          if ! curl -fsS -o /dev/null "${AUTH[@]}" "$API/git/ref/tags/$TAG"; then
+            curl -fsS -o /dev/null -X POST "${AUTH[@]}" -H "Content-Type: application/json" \
+              -d "$(jq -n --arg ref "refs/tags/$TAG" --arg sha "$GITHUB_SHA" '{ref:$ref, sha:$sha}')" \
+              "$API/git/refs"
+          fi
+
+          RELEASE_JSON="$RUNNER_TEMP/release.json"
+          STATUS="$(curl -sS -o "$RELEASE_JSON" -w '%{http_code}' "${AUTH[@]}" "$API/releases/tags/$TAG")"
+          if [ "$STATUS" = "200" ]; then
+            RELEASE_ID="$(jq -r '.id' "$RELEASE_JSON")"
+            PAYLOAD="$(jq -n --arg name "Budget $VERSION" --rawfile body "$RUNNER_TEMP/release-notes.md" \
+              '{name:$name, body:$body, draft:false, prerelease:false, make_latest:"true"}')"
+            curl -fsS -o "$RELEASE_JSON" -X PATCH "${AUTH[@]}" -H "Content-Type: application/json" \
+              -d "$PAYLOAD" "$API/releases/$RELEASE_ID"
+          elif [ "$STATUS" = "404" ]; then
+            PAYLOAD="$(jq -n --arg tag "$TAG" --arg target "$GITHUB_SHA" --arg name "Budget $VERSION" \
+              --rawfile body "$RUNNER_TEMP/release-notes.md" \
+              '{tag_name:$tag, target_commitish:$target, name:$name, body:$body, draft:false, prerelease:false, make_latest:"true"}')"
+            curl -fsS -o "$RELEASE_JSON" -X POST "${AUTH[@]}" -H "Content-Type: application/json" \
+              -d "$PAYLOAD" "$API/releases"
+          else
+            echo "::error::Could not read release $TAG (HTTP $STATUS)"
+            cat "$RELEASE_JSON"
+            exit 1
+          fi
+
+          RELEASE_ID="$(jq -r '.id' "$RELEASE_JSON")"
+          UPLOAD_URL="$(jq -r '.upload_url' "$RELEASE_JSON" | sed 's/{?name,label}$//')"
+          curl -fsS "${AUTH[@]}" "$API/releases/$RELEASE_ID/assets" \
+            | jq -r '.[] | select(.name == "Budget.apk" or .name == "Budget.apk.sha256") | .id' \
+            | while read -r ASSET_ID; do
+                if [ -n "$ASSET_ID" ]; then
+                  curl -fsS -o /dev/null -X DELETE "${AUTH[@]}" "$API/releases/assets/$ASSET_ID"
+                fi
+              done
+          curl -fsS -o /dev/null -X POST "${AUTH[@]}" \
+            -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary @dist/Budget.apk "$UPLOAD_URL?name=Budget.apk"
+          curl -fsS -o /dev/null -X POST "${AUTH[@]}" \
+            -H "Content-Type: text/plain" \
+            --data-binary @dist/Budget.apk.sha256 "$UPLOAD_URL?name=Budget.apk.sha256"
+          echo "Published https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"

@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 export const BUDGET_RELEASES_URL = 'https://github.com/sagarxettri000/Budget/releases';
+export const BUDGET_APK_DOWNLOAD_URL = 'https://github.com/sagarxettri000/Budget/releases/latest/download/Budget.apk';
 
 @Component({
   selector: 'budget-site-header',
@@ -22,12 +23,14 @@ export const BUDGET_RELEASES_URL = 'https://github.com/sagarxettri000/Budget/rel
           <a routerLink="/" fragment="the-app" (click)="closeMenu()">The app</a>
           <a routerLink="/" fragment="offline-first" (click)="closeMenu()">Offline first</a>
           <a class="nav-report" routerLink="/analysis" routerLinkActive="nav-active" ariaCurrentWhenActive="page" (click)="closeMenu()">Report workspace</a>
+          <a class="nav-download" [href]="apkDownloadUrl" (click)="closeMenu()">Download APK</a>
         </nav>
       </div>
     </header>
   `,
 })
 export class SiteHeaderComponent {
+  readonly apkDownloadUrl = BUDGET_APK_DOWNLOAD_URL;
   readonly menuOpen = signal(false);
 
   toggleMenu(): void {
@@ -58,7 +61,8 @@ export class SiteHeaderComponent {
           <span>Budget</span>
         </a>
         <nav aria-label="Legal and project links">
-          <a [href]="downloadUrl">Get Budget for Android</a>
+          <a [href]="apkDownloadUrl">Download APK</a>
+          <a [href]="releasesUrl">All releases</a>
           <a routerLink="/" fragment="faq">FAQs</a>
           <a routerLink="/terms">Website terms</a>
           <a routerLink="/privacy">Website privacy</a>
@@ -73,5 +77,6 @@ export class SiteHeaderComponent {
   `,
 })
 export class SiteFooterComponent {
-  readonly downloadUrl = BUDGET_RELEASES_URL;
+  readonly apkDownloadUrl = BUDGET_APK_DOWNLOAD_URL;
+  readonly releasesUrl = BUDGET_RELEASES_URL;
 }

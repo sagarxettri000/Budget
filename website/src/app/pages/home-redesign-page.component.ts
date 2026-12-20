@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BUDGET_RELEASES_URL, SiteFooterComponent, SiteHeaderComponent } from '../components/site-shell.component';
+import { BUDGET_APK_DOWNLOAD_URL, BUDGET_RELEASES_URL, SiteFooterComponent, SiteHeaderComponent } from '../components/site-shell.component';
 
 const appViews = [
   {
@@ -40,9 +40,10 @@ const appViews = [
             <h1 id="hero-title">Your money.<br><em>Yours to keep.</em></h1>
             <p class="hero-description">Track cash, mobile money and bank activity in one private ledger. Budget works offline and keeps your records on your phone.</p>
             <div class="hero-actions">
-              <a class="button button-dark" [href]="downloadUrl">Get Budget for Android</a>
+              <a class="button button-dark" [href]="apkDownloadUrl">Download Budget APK</a>
               <a class="hero-text-link" routerLink="/" fragment="the-app">Explore the app</a>
             </div>
+            <p class="download-note">Direct APK for Android 7.0 or newer. Open the file after download and allow installs if Android asks.</p>
           </div>
 
           <figure class="hero-art">
@@ -135,9 +136,13 @@ const appViews = [
             <p class="overline"><span class="overline-rule" aria-hidden="true"></span> Questions, answered</p>
             <h2 id="faq-title">Before you<br><em>begin.</em></h2>
             <p>A few useful answers about offline use, privacy and moving your records.</p>
-            <a class="text-link" [href]="downloadUrl">Get Budget from GitHub</a>
+            <a class="text-link" [href]="apkDownloadUrl">Download Budget APK</a>
           </div>
           <div class="faq-list">
+            <details class="faq-item">
+              <summary>How do I install Budget on Android?</summary>
+              <p>Download the APK on your Android phone, open the file, and allow installs from your browser if Android asks. Android 7.0 or newer is required. The APK is hosted on <a [href]="releasesUrl">GitHub Releases</a>.</p>
+            </details>
             <details class="faq-item">
               <summary>What is Budget?</summary>
               <p>Budget is an Android money tracker for recording cash, mobile money and bank activity in one place. Add entries yourself, organize them by wallet and see a clearer picture of where your money goes.</p>
@@ -160,7 +165,7 @@ const appViews = [
             </details>
             <details class="faq-item">
               <summary>Can I use Budget on an iPhone?</summary>
-              <p>Budget source code and releases are available on GitHub. The iOS version is still an early preview and is not ready for financial use.</p>
+              <p>Budget is available for Android phones. The iOS version is still an early preview and is not ready for financial use.</p>
             </details>
             <details class="faq-item">
               <summary>Can I review my records on a computer?</summary>
@@ -178,7 +183,8 @@ const appViews = [
   `,
 })
 export class HomeRedesignPageComponent {
-  readonly downloadUrl = BUDGET_RELEASES_URL;
+  readonly apkDownloadUrl = BUDGET_APK_DOWNLOAD_URL;
+  readonly releasesUrl = BUDGET_RELEASES_URL;
   readonly appViews = appViews;
   readonly selectedView = signal<(typeof appViews)[number]>(appViews[0]);
 
