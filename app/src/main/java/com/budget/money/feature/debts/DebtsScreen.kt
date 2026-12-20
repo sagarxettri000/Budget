@@ -403,7 +403,7 @@ private fun DebtDialog(
                 )
                 if (initial != null && !balanceVisible) {
                     Text(
-                        "Balance values are hidden. Confirm with your PIN before changing them.",
+                        "Balance values are hidden. Show them before changing them.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -557,7 +557,7 @@ private fun DebtPaymentDialog(
                 )
                 Text(
                     if (balanceVisible) "Remaining before this payment: ${MoneyFormat.format(debt.currentBalanceMinor, currency)}."
-                    else "Debt balance is hidden while the app is locked.",
+                    else "Debt balance is hidden.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -447,7 +447,7 @@ private fun WalletDialog(
                 )
                 if (initial != null && !balanceVisible) {
                     Text(
-                        "Opening balance hidden. Confirm with your PIN before viewing or changing it.",
+                        "Opening balance is hidden. Show it before viewing or changing it.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

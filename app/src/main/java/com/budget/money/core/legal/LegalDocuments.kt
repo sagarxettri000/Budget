@@ -98,7 +98,7 @@ object LegalDocuments {
                 "If you choose Send to the website for analysis, Budget creates a temporary CSV containing only " +
                     "transaction dates, types, amounts, currencies, fees and category names. It excludes wallet " +
                     "names, payees, notes, income sources, transaction IDs, provider references, schedules, " +
-                    "investments and backups. The app requires your PIN and a separate confirmation before " +
+                    "investments and backups. The app asks for your confirmation before " +
                     "sending. The paired browser decrypts the file in its current tab; the relay stores only " +
                     "ciphertext for up to ten minutes and cannot read it. The browser report is held in memory " +
                     "and can be cleared or closed. This is a one-time transfer, not account sync. See the " +
@@ -197,7 +197,7 @@ object LegalDocuments {
                     "them. The paired browser decrypts and validates the CSV in the current tab. The relay session " +
                     "is deleted after a successful transfer or cancellation and otherwise expires after ten minutes. " +
                     "The hosting and relay providers may process technical request metadata under their own terms. " +
-                    "This transfer happens only after your in-app PIN check and explicit confirmation.",
+                    "This transfer happens only after your explicit confirmation.",
                 "When you use Send feedback, the email app you choose may process and retain the message under its " +
                     "own terms. The feedback message includes the text you write and basic Budget and Android " +
                     "version information; it does not include transaction amounts, balances, wallet names, or " +
@@ -207,9 +207,6 @@ object LegalDocuments {
                 "Your financial records are encrypted and stored on this phone. Device security helps protect " +
                     "access to them. No security measure can guarantee that a device or data is safe in every " +
                     "circumstance.",
-                "Budget sets Android's secure-window protection on app screens, dialogs and menus to block " +
-                    "ordinary screenshots, screen recordings, and non-secure display capture. Android and device " +
-                    "behavior varies; this cannot prevent capture with an external camera or on a compromised device.",
                 "Budget keeps no online copy of your ledger by default. The optional transfer relay temporarily " +
                     "stores end-to-end encrypted chunks for up to ten minutes; it has no plaintext export endpoint. " +
                     "The paired browser, rather than the relay, decrypts the transaction CSV. Check the website " +

@@ -23,55 +23,23 @@ import com.budget.money.core.money.MoneyFormat
 import com.budget.money.ui.AppUiState
 import com.budget.money.ui.AppViewModel
 
-/** Revealing wallet amounts always requires fresh PIN or enabled biometric confirmation. */
+/** Shows or hides wallet amounts on this device. */
+@Suppress("UNUSED_PARAMETER")
 @Composable
 fun WalletBalanceVisibilityControl(
     vm: AppViewModel,
     state: AppUiState,
-    onSetupPin: () -> Unit,
+    onSetupPin: () -> Unit = {},
     showLabel: Boolean = false,
     tint: Color = MaterialTheme.colorScheme.primary,
 ) {
-    var confirming by remember { mutableStateOf(false) }
     val visible = state.walletBalancesVisible
-    val hasPin = state.settings.hasPin
-    val description = when {
-        visible -> "Hide wallet balances"
-        hasPin -> "Show wallet balances; confirm with your app PIN or enabled biometrics"
-        else -> "Set up an app PIN to view wallet balances"
-    }
-    val actionLabel = when {
-        visible -> "Hide"
-        hasPin -> "Show"
-        else -> "Set up app lock"
-    }
+    val description = if (visible) "Hide wallet balances" else "Show wallet balances"
+    val actionLabel = if (visible) "Hide" else "Show"
     val action = {
-        when {
-            visible -> vm.hideWalletBalances()
-            hasPin -> confirming = true
-            else -> onSetupPin()
-        }
+        if (visible) vm.hideWalletBalances() else vm.revealWalletBalances()
     }
-
-    if (confirming && hasPin) {
-        SensitiveActionConfirmationDialog(
-            actionDescription = "view wallet balances",
-            allowBiometrics = state.settings.biometricEnabled,
-            verifyPin = vm.settingsRepository::verifyPin,
-            pinBackoffRemainingMs = vm.settingsRepository::pinBackoffRemainingMs,
-            onAuthorized = {
-                vm.revealWalletBalances()
-                confirming = false
-            },
-            onDismiss = { confirming = false },
-        )
-    }
-
-    val icon = when {
-        visible -> Icons.Rounded.VisibilityOff
-        hasPin -> Icons.Rounded.Visibility
-        else -> Icons.Rounded.Lock
-    }
+    val icon = if (visible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility
     if (showLabel) {
         androidx.compose.material3.TextButton(
             onClick = action,

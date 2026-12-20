@@ -216,10 +216,6 @@ fun AboutScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                if (state.settings.lockEnabled) {
-                    Spacer(Modifier.height(Spacing.sm))
-                    Text("App lock is on.", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                }
             }
 
             BudgetCard {

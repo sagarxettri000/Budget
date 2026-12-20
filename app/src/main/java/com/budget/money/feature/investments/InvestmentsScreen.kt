@@ -347,7 +347,7 @@ private fun InvestmentDialog(
                 )
                 if (initial != null && !balanceVisible) {
                     Text(
-                        "Values are hidden. Confirm with your PIN before changing cost basis or current value.",
+                        "Values are hidden. Show them before changing cost basis or current value.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

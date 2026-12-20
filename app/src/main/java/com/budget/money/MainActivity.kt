@@ -183,12 +183,7 @@ class MainActivity : FragmentActivity() {
         }
     }
 
-    private fun setSecureWindow() {
-        window.setFlags(
-            WindowManager.LayoutParams.FLAG_SECURE,
-            WindowManager.LayoutParams.FLAG_SECURE,
-        )
-    }
+    private fun setSecureWindow() = Unit
 
     private fun onAppReadyForUpdateCheck() {
         if (appReadyForUpdateCheck) return
@@ -283,7 +278,7 @@ fun BudgetRoot(
     val foldLayout = rememberFoldWindowLayout(windowLayoutInfo)
     val readyForUpdateCheck = !state.loading && !state.startupError &&
         state.settings.onboardingComplete && state.snapshot.workspace != null &&
-        state.settings.hasAcceptedCurrentLegalDocuments && !state.locked
+        state.settings.hasAcceptedCurrentLegalDocuments
 
     LaunchedEffect(readyForUpdateCheck) {
         if (readyForUpdateCheck) onAppReadyForUpdateCheck()
@@ -308,7 +303,6 @@ fun BudgetRoot(
                         )
                     }
                 }
-                state.locked -> FoldAwareScreen { LockScreen(vm, state.settings.biometricEnabled) }
                 !state.settings.hasAcceptedCurrentLegalDocuments -> {
                     FoldAwareScreen {
                         LegalConsentScreen(

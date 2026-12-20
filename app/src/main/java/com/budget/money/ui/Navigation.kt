@@ -200,7 +200,6 @@ fun BudgetNavHost(
     val isHalfOpen = foldLayout.isHalfOpen
 
     LaunchedEffect(currentRoute) {
-        vm.hideWalletBalances()
         // Keep an import candidate alive until its destination has actually been popped. Clearing
         // it from the save/back callback can replace the destination content while Navigation
         // Compose is still moving its lifecycle entry, which is especially fragile during IME

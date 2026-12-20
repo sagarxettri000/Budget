@@ -107,7 +107,7 @@ object FeatureGuides {
             summary = "Understand cash, mobile-money and bank balances.",
             route = "wallets",
             steps = listOf(
-                FeatureGuideStep("wallets.visibility", "Protect balances", "Balance visibility is protected by your app PIN or enabled biometrics."),
+                FeatureGuideStep("wallets.visibility", "Show or hide balances", "Use the eye button to show or hide wallet balances on this device."),
                 FeatureGuideStep("wallets.total", "Understand the total", "A current balance combines its starting balance with saved activity. Transfers between your wallets do not change the combined total."),
                 FeatureGuideStep("wallets.rows", "Inspect a wallet", "Open a wallet for its signed breakdown. Reconciliation adds a dated adjustment and keeps earlier transactions unchanged."),
             ),

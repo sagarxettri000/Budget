@@ -172,7 +172,7 @@ private fun AppSection(
             BudgetInfoRow(
                 icon = Icons.Rounded.Settings,
                 title = "Settings",
-                subtitle = "Theme, app lock, country and reminders",
+                subtitle = "Theme, country and reminders",
                 onClick = { onNavigate("settings") },
             )
             BudgetSectionDivider()

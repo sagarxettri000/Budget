@@ -53,7 +53,7 @@ data class AppUiState(
     val settings: AppSettings = AppSettings(),
     val snapshot: LedgerSnapshot = LedgerSnapshot(),
     val locked: Boolean = false,
-    val walletBalancesVisible: Boolean = false,
+    val walletBalancesVisible: Boolean = true,
 ) {
     val currency: Currency
         get() = Currencies.byCode(snapshot.currencyCode.ifBlank { settings.currencyCode })
@@ -108,7 +108,7 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
     private val startupError = MutableStateFlow(false)
     private val startupAttempt = MutableStateFlow(0)
     private val unlocked = MutableStateFlow(false)
-    private val _walletBalancesVisible = MutableStateFlow(false)
+    private val _walletBalancesVisible = MutableStateFlow(true)
     private val _pendingImport = MutableStateFlow<ImportedTransactionCandidate?>(null)
     val pendingImport: StateFlow<ImportedTransactionCandidate?> = _pendingImport
     private val _sharedImportReady = MutableStateFlow(false)
@@ -143,8 +143,8 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
                 loading = false,
                 settings = settings,
                 snapshot = snapshot,
-                locked = settings.lockEnabled && settings.hasPin && !isUnlocked,
-                walletBalancesVisible = showWalletBalances && !(settings.lockEnabled && settings.hasPin && !isUnlocked),
+                locked = false,
+                walletBalancesVisible = showWalletBalances,
             )
         }
     }.flowOn(Dispatchers.Default)
@@ -351,27 +351,19 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
 
     fun onBackgrounded() {
         backgroundedAt = System.currentTimeMillis()
-        hideWalletBalances()
     }
 
     /** Re-entering the foreground keeps the session only within the grace period. */
     fun onForeground() {
-        val at = backgroundedAt ?: return
         backgroundedAt = null
-        if (System.currentTimeMillis() - at > LOCK_GRACE_PERIOD_MS) {
-            unlocked.value = false
-        }
     }
 
     fun lockNow() {
         backgroundedAt = null
-        unlocked.value = false
-        hideWalletBalances()
     }
 
     fun revealWalletBalances() {
-        val currentSettings = (settingsReadState.value as? SettingsReadState.Ready)?.settings
-        if (currentSettings?.hasPin == true) _walletBalancesVisible.value = true
+        _walletBalancesVisible.value = true
     }
 
     fun hideWalletBalances() {

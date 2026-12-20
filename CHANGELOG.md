@@ -15,6 +15,10 @@ Budget is a modified fork of Mizani. Upstream entries are kept unchanged below f
 - Replace upstream brand artwork, demo screenshots, the Google Play badge and funding links with Budget-branded assets, generated mockups and GitHub release links.
 - Update legal pages and provider text for the fork. The contact address and relay origin are placeholders that must be set before release.
 
+### Removed
+
+- Remove the app lock, PIN and biometric gate, hidden wallet balances, and the Settings "Security" section. Budget opens directly, shows wallet balances by default, and no longer asks for a PIN or biometric check before exports, backups or website transfers.
+
 ---
 
 # Upstream changelog (Mizani)

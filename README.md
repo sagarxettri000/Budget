@@ -60,8 +60,8 @@ not download or install an update without your action.
   providers or place orders, and do not create duplicate ledger activity.
 - **Understand your cash flow.** Review income, spending, category breakdowns, wallet balances and
   trends in Insights. Charts include accessible text summaries.
-- **Check wallets quickly.** Active wallets appear on Home. Their balances stay hidden until you
-  confirm with your app PIN or enabled biometrics. If you have no PIN, set up app lock first.
+- **Check wallets quickly.** Active wallets appear on Home with their balances visible. Use the eye
+  button to hide or show amounts on the screen.
 - **Track one-off commitments.** Add a target and due date for items such as school fees in the
   workspace or another supported currency, link payments already recorded as expenses, and
   optionally receive a generic local reminder. Foreign targets retain the daily reference rate
@@ -80,7 +80,6 @@ not download or install an update without your action.
   changed or disabled in Settings. You can also opt in to local money check-ins for weekly spending, expected
   income, investment valuation, debt payments and savings goals. Check-ins are frequency-limited,
   use generic private notification copy, and show no names or amounts on the lock screen.
-- **Protect access.** Use an optional six digit app PIN or biometric unlock.
 
 ## Brand
 

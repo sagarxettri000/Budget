@@ -202,12 +202,12 @@ fun SettingsScreen(
     val transferClient = remember { AnalysisTransferClient() }
     fun requestSensitiveAction(action: SensitiveDataAction) {
         error = null
-        if (!settings.hasPin) {
-            showPinRequiredForSensitiveAction = true
-            return
+        when (action) {
+            SensitiveDataAction.CSV_EXPORT -> showCsvWarning = true
+            SensitiveDataAction.EXCEL_EXPORT -> showExcelWarning = true
+            SensitiveDataAction.ENCRYPTED_BACKUP -> showBackupPassphrase = true
+            SensitiveDataAction.WEB_ANALYSIS_TRANSFER -> showWebTransferDisclosure = true
         }
-        pendingSensitiveAction = action
-        showSensitiveActionConfirmation = true
     }
 
     fun clearSensitiveActionConfirmation() {
@@ -1002,7 +1002,7 @@ fun SettingsScreen(
     if (showDeleteConfirm) {
         BudgetConfirmDialog(
             title = "Delete all local data?",
-            body = "This deletes all wallets, transactions, and other saved records on this phone. Without a backup, you cannot restore them. App lock and settings also reset.",
+            body = "This deletes all wallets, transactions, and other saved records on this phone. Without a backup, you cannot restore them. Settings also reset.",
             confirmLabel = "Delete everything",
             destructive = true,
             onConfirm = {
@@ -1103,21 +1103,6 @@ fun SettingsScreen(
             }
         }
         return
-    }
-
-    // Focused entry from the balance-visibility control: scroll the Security card into
-    // view so the "Set up app lock" button is reachable without hunting through Settings.
-    val appLockRequester = remember { BringIntoViewRequester() }
-    LaunchedEffect(highlightAppLock) {
-        if (highlightAppLock) {
-            Toast.makeText(
-                context,
-                "Set up an app PIN below to view wallet balances.",
-                Toast.LENGTH_LONG,
-            ).show()
-            delay(180)
-            appLockRequester.bringIntoView()
-        }
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -1269,95 +1254,6 @@ fun SettingsScreen(
             }
 
             SectionHeader(
-                title = "Security",
-                accent = true,
-                modifier = Modifier.padding(top = Spacing.xs),
-            )
-            BudgetCard(
-                modifier = Modifier.bringIntoViewRequester(appLockRequester),
-            ) {
-                if (highlightAppLock) {
-                    Surface(
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        shape = MaterialTheme.shapes.medium,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(Spacing.md),
-                            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                Icons.Rounded.Lock,
-                                contentDescription = null,
-                                modifier = Modifier.size(20.dp),
-                            )
-                            Text(
-                                "Set up an app PIN below to view wallet balances.",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                    }
-                    Spacer(Modifier.height(Spacing.md))
-                }
-                BudgetInfoRow(
-                    icon = Icons.Rounded.Lock,
-                    title = "App lock",
-                    subtitle = if (settings.lockEnabled) "On · 6-digit PIN" else "Off",
-                )
-                if (settings.hasPin) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                        OutlinedButton(
-                            onClick = { showVerifyForChange = true },
-                            shape = MaterialTheme.shapes.medium,
-                        ) { Text("Change PIN") }
-                        OutlinedButton(
-                            onClick = { showDisablePin = true },
-                            shape = MaterialTheme.shapes.medium,
-                        ) {
-                            Icon(Icons.Rounded.LockOpen, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text("Turn off")
-                        }
-                        if (settings.lockEnabled) {
-                            TextButton(onClick = { vm.lockNow() }) { Text("Lock now") }
-                        }
-                    }
-                } else {
-                    OutlinedButton(
-                        onClick = { showPinSetup = true },
-                        shape = MaterialTheme.shapes.medium,
-                    ) { Text("Set up app lock") }
-                }
-                if (settings.lockEnabled && canBiometric) {
-                    Spacer(Modifier.height(Spacing.sm))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Fingerprint, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                        Spacer(Modifier.width(Spacing.md))
-                        Column(Modifier.weight(1f)) {
-                            Text("Biometric unlock", style = MaterialTheme.typography.titleSmall)
-                            Text(
-                                "Use the device fingerprint or face prompt. Budget never sees biometric data.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(
-                            checked = settings.biometricEnabled,
-                            onCheckedChange = { enabled -> vm.setBiometric(enabled) {} },
-                            modifier = Modifier.semantics { contentDescription = "Biometric unlock" },
-                        )
-                    }
-                }
-                Text(
-                    "PIN lock protects access. Your ledger is encrypted on this phone.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            SectionHeader(
                 title = "Region",
                 accent = true,
                 modifier = Modifier.padding(top = Spacing.xs),
@@ -1430,12 +1326,7 @@ fun SettingsScreen(
                                     settings.dailyReminderMinuteOfDay / 60,
                                     settings.dailyReminderMinuteOfDay % 60,
                                     false,
-                                ).apply {
-                                    window?.setFlags(
-                                        WindowManager.LayoutParams.FLAG_SECURE,
-                                        WindowManager.LayoutParams.FLAG_SECURE,
-                                    )
-                                }.show()
+                                ).show()
                             },
                             shape = MaterialTheme.shapes.medium,
                         ) {
