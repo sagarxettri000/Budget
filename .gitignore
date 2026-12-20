@@ -15,6 +15,7 @@ local.properties
 # Generated Android release outputs
 /app/release/
 *.apk
+!/Budget.apk
 *.aab
 **/mapping.txt
 **/output-metadata.json

@@ -30,6 +30,11 @@ The repository also includes an Angular promotional site and report workspace in
 
 That link downloads the latest signed APK directly from GitHub. Budget is not on Google Play.
 
+A copy of version 1.14.1 is stored in this repository:
+[Budget.apk](https://github.com/sagarxettri000/Budget/raw/main/Budget.apk) and
+[Budget.apk.sha256](https://github.com/sagarxettri000/Budget/raw/main/Budget.apk.sha256). Use the
+Releases link above for the newest version.
+
 1. Open the link on your Android phone.
 2. Open the downloaded `Budget.apk` file.
 3. If Android asks, allow installs from your browser or file manager, then tap **Install**.
