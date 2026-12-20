@@ -256,8 +256,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          VERSION="$(sed -n 's/^budgetVersionName=//p' gradle.properties | tr -d '
-')"
+          VERSION="$(sed -n 's/^budgetVersionName=//p' gradle.properties | tr -d '\r')"
           rm -rf desktop/site
           cp -R website/dist/budget-website/browser desktop/site
           cd desktop
@@ -276,8 +275,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          VERSION="$(sed -n 's/^budgetVersionName=//p' gradle.properties | tr -d '
-')"
+          VERSION="$(sed -n 's/^budgetVersionName=//p' gradle.properties | tr -d '\r')"
           TAG="v$VERSION"
           EXE="desktop/dist/Budget-Windows.exe"
           if [ ! -f "$EXE" ]; then
