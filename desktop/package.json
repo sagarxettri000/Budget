@@ -1,0 +1,40 @@
+{
+  "name": "budget-desktop",
+  "version": "1.14.2",
+  "private": true,
+  "description": "Budget for Windows: offline money reports and budget downloads.",
+  "main": "main.cjs",
+  "author": "sagarxettri000",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.budget.money.desktop",
+    "productName": "Budget",
+    "directories": {
+      "output": "dist",
+      "buildResources": "."
+    },
+    "files": [
+      "main.cjs",
+      "site/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "Budget-Windows.exe"
+    }
+  }
+}

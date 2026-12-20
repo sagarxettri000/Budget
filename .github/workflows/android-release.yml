@@ -132,11 +132,13 @@ jobs:
           set -euo pipefail
           CHECKSUM="$(cut -d' ' -f1 dist/Budget.apk.sha256)"
           cat > "$RUNNER_TEMP/release-notes.md" <<EOF
-          # Budget ${VERSION} for Android
+          # Budget ${VERSION}
 
           Offline-first personal budgeting app. No account needed.
 
-          ## Install
+          ## Android
+
+          ### Install
           1. Download \`Budget.apk\` on your Android phone.
           2. Open the downloaded file.
           3. If Android asks, allow installs from your browser or file manager, then tap **Install**.
@@ -148,7 +150,12 @@ jobs:
 
           Check the checksum with \`sha256sum Budget.apk\` or \`certutil -hashfile Budget.apk SHA256\`.
 
-          _Budget is a modified fork of Mizani under Apache-2.0. See the repository NOTICE and LICENSE._
+          ## Windows
+
+          Download \`Budget-Windows.exe\` for 64-bit Windows 10/11.
+          It is a portable app. Open it to use the Budget report workspace offline.
+
+          _Budget is provided under the Apache-2.0 license. See the repository NOTICE and LICENSE._
           EOF
 
           API="https://api.github.com/repos/$GITHUB_REPOSITORY"
@@ -219,3 +226,65 @@ jobs:
           AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c http.extraheader="AUTHORIZATION: basic $AUTH" push origin HEAD:main
           echo "Refreshed Budget.apk and Budget.apk.sha256 at the repository root."
+
+  windows:
+    name: Build and publish the Windows app
+    needs: release
+    runs-on: windows-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Build Budget website
+        working-directory: website
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Prepare Windows desktop app
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^budgetVersionName=//p' gradle.properties | tr -d '
+')"
+          rm -rf desktop/site
+          cp -R website/dist/budget-website/browser desktop/site
+          cd desktop
+          npm install --no-audit --no-fund
+          npm pkg set version="$VERSION"
+
+      - name: Build portable Windows executable
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run dist
+
+      - name: Checksum and upload Windows release files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^budgetVersionName=//p' gradle.properties | tr -d '
+')"
+          TAG="v$VERSION"
+          EXE="desktop/dist/Budget-Windows.exe"
+          if [ ! -f "$EXE" ]; then
+            echo "::error::Windows executable was not found at $EXE"
+            find desktop/dist -maxdepth 3 -type f || true
+            exit 1
+          fi
+          (cd desktop/dist && sha256sum Budget-Windows.exe | tee Budget-Windows.exe.sha256)
+          gh release upload "$TAG" "$EXE" desktop/dist/Budget-Windows.exe.sha256 --clobber --repo "$GITHUB_REPOSITORY"
+          echo "Uploaded Budget-Windows.exe to release $TAG"

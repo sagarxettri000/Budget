@@ -41,6 +41,17 @@ has a SHA-256 checksum on the [releases page](https://github.com/sagarxettri000/
 After install, open **More → About & privacy** to check for a newer GitHub release. The app will
 not download or install an update without your action.
 
+## Download for Windows
+
+<p>
+  <a href="https://github.com/sagarxettri000/Budget/releases/latest/download/Budget-Windows.exe"><strong>Download Budget-Windows.exe for Windows</strong></a>
+</p>
+
+That link downloads the latest portable Windows app from GitHub. It runs on 64-bit Windows 10 and
+Windows 11. Open the file to start it; no installer is needed. It includes the Budget home page and
+the offline report workspace for Budget CSV exports. Each release has a SHA-256 checksum on the
+[releases page](https://github.com/sagarxettri000/Budget/releases).
+
 ## What you can do
 
 - **Track money in and out.** Record income and expenses, with transfers, refunds and balance

@@ -39,3 +39,8 @@ DerivedData/
 *.log
 *.hprof
 Thumbs.db
+
+# Windows desktop build outputs
+/desktop/node_modules/
+/desktop/dist/
+/desktop/site/
