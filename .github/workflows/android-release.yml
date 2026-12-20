@@ -119,7 +119,7 @@ jobs:
             --cert "$RUNNER_TEMP/signing/cert.pem" \
             --out dist/Budget.apk "$APK"
           "$APKSIGNER" verify --verbose --print-certs dist/Budget.apk
-          sha256sum dist/Budget.apk | tee dist/Budget.apk.sha256
+          (cd dist && sha256sum Budget.apk | tee Budget.apk.sha256)
           ls -lh dist/Budget.apk
 
       - name: Publish GitHub Release
@@ -196,3 +196,26 @@ jobs:
             -H "Content-Type: text/plain" \
             --data-binary @dist/Budget.apk.sha256 "$UPLOAD_URL?name=Budget.apk.sha256"
           echo "Published https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
+
+      - name: Refresh repository APK files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin main
+          git checkout -B main FETCH_HEAD
+          cp dist/Budget.apk Budget.apk
+          cp dist/Budget.apk.sha256 Budget.apk.sha256
+          git add Budget.apk Budget.apk.sha256
+          if git diff --cached --quiet; then
+            echo "Budget.apk and Budget.apk.sha256 are already current on main."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: update repository APK for $TAG"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push origin HEAD:main
+          echo "Refreshed Budget.apk and Budget.apk.sha256 at the repository root."

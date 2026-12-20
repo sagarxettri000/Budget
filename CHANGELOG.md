@@ -7,7 +7,7 @@ Budget is a modified fork of Mizani. Upstream entries are kept unchanged below f
 ### Added
 
 - Add a direct Android download: a signed `Budget.apk` release asset, a GitHub Actions release workflow, direct download buttons on the website and README, and install steps for Android 7.0 or newer.
-- Add a repository copy of the signed `Budget.apk` and its checksum for direct download.
+- Add a repository copy of the signed `Budget.apk` and its checksum for direct download; the Android Release workflow refreshes both files at the repository root on every release.
 
 ### Changed
 

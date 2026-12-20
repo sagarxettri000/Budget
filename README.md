@@ -30,10 +30,9 @@ The repository also includes an Angular promotional site and report workspace in
 
 That link downloads the latest signed APK directly from GitHub. Budget is not on Google Play.
 
-A copy of version 1.14.1 is stored in this repository:
+Each release also refreshes the copies at the repository root:
 [Budget.apk](https://github.com/sagarxettri000/Budget/raw/main/Budget.apk) and
-[Budget.apk.sha256](https://github.com/sagarxettri000/Budget/raw/main/Budget.apk.sha256). Use the
-Releases link above for the newest version.
+[Budget.apk.sha256](https://github.com/sagarxettri000/Budget/raw/main/Budget.apk.sha256).
 
 1. Open the link on your Android phone.
 2. Open the downloaded `Budget.apk` file.
@@ -229,7 +228,8 @@ Keep signing credentials outside the repository. See [security guidance](docs/SE
 preparing a release.
 
 The **Android Release** workflow builds, signs and publishes `Budget.apk` when you push a tag that
-matches `budgetVersionName` (for example `v1.14.1`), or when you run it manually. It needs the
+matches `budgetVersionName` (for example `v1.14.1`), or when you run it manually. It also commits
+the signed `Budget.apk` and `Budget.apk.sha256` to the repository root on `main`. It needs the
 `BUDGET_RELEASE_KEY_PK8_BASE64` and `BUDGET_RELEASE_CERT_PEM_BASE64` repository secrets. Use the
 same signing key for every release so installed builds can update.
 
@@ -302,7 +302,7 @@ Budget is a modified fork of [Mizani](https://github.com/NyotaFoundry/Mizani), o
 ## Fork setup notes
 
 - The website and README download links use `https://github.com/sagarxettri000/Budget/releases/latest/download/Budget.apk`, which redirects to the latest release asset named `Budget.apk`.
-- The **Android Release** workflow (`.github/workflows/android-release.yml`) runs on tags that start with `v` and on manual dispatch. It runs the shared and app unit tests, builds the release APK, signs it with the `BUDGET_RELEASE_KEY_PK8_BASE64` and `BUDGET_RELEASE_CERT_PEM_BASE64` secrets, and publishes `Budget.apk` plus `Budget.apk.sha256` with release notes. Keep the signing key safe; future releases must use the same key to update installed builds.
+- The **Android Release** workflow (`.github/workflows/android-release.yml`) runs on tags that start with `v` and on manual dispatch. It runs the shared and app unit tests, builds the release APK, signs it with the `BUDGET_RELEASE_KEY_PK8_BASE64` and `BUDGET_RELEASE_CERT_PEM_BASE64` secrets, publishes `Budget.apk` plus `Budget.apk.sha256` with release notes, and commits both files to the root of `main`. It pushes with the workflow token, so keep the workflow `contents: write` permission. Keep the signing key safe; future releases must use the same key to update installed builds.
 - The app, website and packages are renamed to **Budget** (`com.budget.money`).
 - Upstream brand images, app screenshots and the Google Play badge were replaced or removed. Website previews use new stylised mockups.
 - The legal contact is a placeholder: `feedback@budget.example`. Replace it with a monitored address before sharing builds or publishing legal pages.
